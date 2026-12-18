@@ -37,6 +37,7 @@ nav svg{width:clamp(17px,3.7cqh,31px);height:clamp(17px,3.7cqh,31px);stroke:#ecc
 @container(max-width:650px){nav svg{display:none}#stock{gap:2px}#stock span{font-size:10px}header button{font-size:11px;padding:2px}#game:not(.cinema) nav button{font-size:11px}.pin{font-size:10px;padding:1px 3px}#intro button{padding:4px 7px}}
 main>aside#panel{grid-column:2;grid-row:1}main>section{grid-column:1;grid-row:1}
 @container(max-height:520px){#game:not(.cinema) main{grid-template-rows:minmax(0,1fr)}#log{display:none}#panel .chief{margin:0}#panel .chief .portrait{width:31px}#panel article{padding:4px}#panel h2{font-size:15px}#panel .wide{margin-top:3px}#panel .landmark{height:54px}#panel button.wide{padding:4px}#panel .row{gap:3px}#panel button[onclick^="strike"]{width:49%;font-size:12px;vertical-align:middle}#panel .chief+article button{padding:4px 6px}}
+#scene{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#scene:active{cursor:grabbing}#art,#pins{transform-origin:0 0;will-change:transform}#pins{pointer-events:none}#pins .pin{pointer-events:auto}
 </style>
 <div id=game><div id=prologue hidden><section><svg viewBox="0 0 200 180" fill="none" stroke="#f2be61" stroke-width="3"><circle cx="100" cy="90" r="78" stroke-dasharray="2 5"/><circle cx="100" cy="90" r="69"/><path d="M36 28L148 140M164 28L52 140M40 116L74 148M160 116L126 148" stroke-width="7"/><path fill="#0e4243" d="M100 23L153 50Q154 128 100 154Q46 128 47 50Z"/><path fill="#efbb60" d="M69 68L85 80L100 51L115 80L131 68L123 97H77Z"/><path d="M79 104H121M100 114V135"/></svg><h2>ممالك السيف</h2></section><section><h2>حصن النور</h2><span>كانت قوافل العنبر تعبر الوادي بأمان</span></section><section><h2>خمسة حصون سقطت</h2><span>انقطع الطريق وحوصرت العاصمة</span></section><section><h2>ارفع رايتك</h2><span>جيشك ينتظر أمرك عند بوابة الرمل</span></section><button onclick="endStory()">تخطّي المقدمة</button></div><div hidden id=victory></div><div hidden id=caption></div><button hidden id=speed onclick="rate=rate===1?1.5:rate===1.5?.75:1;this.textContent=rate+'×'">1×</button><div id=intro>حملة طريق العنبر<h1>ممالك السيف</h1>قُد جيشك وحرّر الحصون الخمسة<div><button class=gold id=enterGame onclick="launch(false)">ابدأ اللعب</button><button onclick="launch(true)">شاهد المعركة</button><button onclick="launch(false,true)">شاهد المقدمة</button></div><small>لفّ الهاتف بالعرض لأفضل تجربة مع الصوت</small></div><button hidden id=stop onclick="stopDemo()">إنهاء العرض</button><header><strong>ممالك السيف</strong><div id=stock></div><button onclick="el('guide').hidden=false">دليل اللعب</button><button id=sound onclick="mute()">كتم الصوت</button><button onclick="expand()">⛶</button></header><nav id=nav></nav>
 <main><section><div id=scene><canvas width=1800 height=1170 id=art></canvas><div id=pins></div></div><article id=log></article></section><aside id=panel></aside></main><footer>طريق العنبر · حملة فردية · أعضاء التحالف شخصيات محاكاة</footer>
@@ -155,8 +156,8 @@ let overview=true,officer=0
 const sigils=['M3 21V4H7V8H10V4H14V8H17V4H21V21H15V15Q12 11 9 15V21Z','M2 6L9 3L15 6L22 3V18L15 21L9 18L2 21ZM9 3V18M15 6V21','M3 3L7 4L20 20M21 3L17 4L4 20M3 14L10 21M14 21L21 14','M3 7L8 11L12 4L16 11L21 7L19 18H5ZM6 21H18','M6 3H20V20H5V3ZM8 9L10 11L16 6M8 15H16','M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6ZM7 12L11 15L17 9','M3 10L6 3H18L21 10ZM5 10V21H19V10M10 21V15H14V21']
 function face(i){return '<span class="portrait" style="--pos:'+i*50+'%"></span>'}
 function fold(){overview=true;show()}
-function browse(i){if(i===0||i===1){page=i;sel=i?Math.min(s.stage,4):0;fold()}else go(i)}
-function go(i,j=0){overview=false;if(i===3)officer=s.leader;page=i;sel=j;show();el('panel').scrollTop=0}
+function browse(i){cameraReset();if(i===0||i===1){page=i;sel=i?Math.min(s.stage,4):0;fold()}else go(i)}
+function go(i,j=0){cameraReset();overview=false;if(i===3)officer=s.leader;page=i;sel=j;show();el('panel').scrollTop=0}
 
 function pay(cost){if(cost.some((v,i)=>s.r[i]<v)){toast('الموارد غير كافية. اجمع المزيد من الخريطة');return false}cost.forEach((v,i)=>s.r[i]-=v);return true}
 function upgrade(){let v=s.lv[sel];if(v>=6||!pay([0,v*120,v*80]))return;s.lv[sel]++;builtAt=performance.now()/1000;builtLot=sel;for(let i=0;i<3;i++){texture(1400,270,.19,.27,i*.18);tone(630,550,.17,.055,i*.18)}record('اكتملت ترقية '+houses[sel])}
@@ -165,7 +166,7 @@ function heal(){let n=Math.min(s.hurt,15*s.lv[3]);if(!n||!pay([n*2]))return;s.hu
 function gather(i){if(s.times[i]>Date.now())return toast('القافلة في الطريق. جرّب موقعًا آخر');let n=(i===3?75:250+50*s.lv[4])+s.rank[s.posts[2]]*(i===3?5:30);s.times[i]=Date.now()+7000;s.r[i]+=n;s.gathered+=n;record('وصلت حمولة '+num(n)+' '+goods[i])}
 function buy(i){if(pay([0,0,0,65-5*s.lv[5]])){s.r[i]+=400;record('اشتريت ٤٠٠ '+goods[i])}}
 function begin(){horns();if(s.fight||s.stage>=5||sum(s.army)<20)return;let h=105+s.stage*65;s.fight={hp:h,max:h,round:1,next:s.stage%3,loss:0,skill:true};show()}
-function strike(i){if(performance.now()-attack<1800)return;attack=performance.now();kind=i;clash();let match=s.fight;setTimeout(()=>{if(s.fight===match)resolveTurn(i)},1400)}
+function strike(i){if(performance.now()-attack<1800)return;attack=performance.now();kind=i;if(i===3){tone(110,55,.75,.19);tone(147,73,.9,.13,.12);texture(1100,95,.35,.28,.2);setTimeout(()=>texture(260,60,.7,.31),530)}else if(i===0){tone(175,74,.5,.12);setTimeout(()=>{tone(1030,230,.22,.12);texture(3600,420,.19,.19)},410)}else if(i===1){tone(300,120,.32,.12);setTimeout(()=>{tone(1380,410,.3,.14);texture(2100,440,.3,.17)},310)}else{tone(430,90,.4,.14);texture(6000,900,.32,.18)}clash();let match=s.fight;setTimeout(()=>{if(s.fight===match)resolveTurn(i)},1400)}
 let impact=null;function resolveTurn(i){let f=s.fight;if(!f)return;let hit=i===f.next,bonus=i===3;if(bonus&&!f.skill)return;if(bonus)f.skill=false
 let damage=Math.round((10+4*s.rank[s.leader]+sum(s.army)*.09+s.lv[2]*3+s.army[s.leader]*.1)*[1,1.3,.85][s.plan]*(bonus?2:hit?1.55:.7)),loss=Math.min(sum(s.army),Math.max(0,Math.ceil((12+s.stage*5)*(bonus?.15:hit?.42:1.5)*[1,1.4,.65][s.plan])-s.wall-s.rank[s.posts[1]]))
 impact={at:performance.now(),damage,loss};f.hp=Math.max(0,f.hp-damage);for(let k=0;k<loss;k++)s.army[s.army.indexOf(Math.max(...s.army))]--
@@ -262,11 +263,13 @@ function soldier(x,y,z,dir,t,move,type,hit,enemy=false){
  oval(0,-37,7,7,ink);oval(2,-36,5,4,'#9c5c33');line(3,-37,6,-37,'#241614',2)
  oval(0,-41,7.5,6,'#adb4ae');oval(2,-42,5,5,'#4a5355');line(-7,-40,7,-40,gold,2);line(6,-40,6,-35,gold,1.3);line(0,-46,-7,-50+bob,cloth,5);line(-1,-48,-8,-51+bob,light,2)
  let a=hit*16;line(2,-28,11+a,-22,cloth,6);oval(11+a,-22,3,3,'#e8ae6e')
- if(type===1){c.strokeStyle='#542911';c.lineWidth=2.5;c.beginPath();c.arc(3,-23,16,-1.36,1.36);c.stroke();line(6,-39,1-hit*8,-23,'#ffda94',1);line(6,-7,1-hit*8,-23,'#ffda94',1);line(-3,-23,25,-23,ink,1.6)}
+ if(type===1){c.strokeStyle='#542911';c.lineWidth=2.5;c.beginPath();c.arc(3,-23,16,-1.36,1.36);c.stroke();line(6,-39,1-hit*8,-23,'#ffda94',1);line(6,-7,1-hit*8,-23,'#ffda94',1.6);line(-3,-23,25,-23,ink,1.6)}
  else {
- let tip=16+a*1.7,ty=-55+a*2
- line(5,-9,tip,ty,'#432719',2.6);line(tip,ty,tip+3+a*.34,ty-10+a*.51,'#fff3ca',3)
- oval(2,-23,11,12,ink);oval(2,-23,10,11,gold);oval(2,-23,8.6,9.6,cloth);line(-4,-24,2,-30,light,1.6);line(2,-30,8,-24,light,1.6);oval(2,-23,3,3,gold);oval(1,-24,1,1,'#fff')
+ let phase=Math.max(0,Math.min(1,(hit-.1)*1.42)),swing=Math.sin(phase*Math.PI)
+ c.save();c.translate(4,-29);c.rotate(-.9+swing*2.15)
+ line(0,0,3,18,cloth,5);oval(2,18,4,4,'#e3b06a');line(2,17,8,-24,'#5b351d',4);line(8,-24,10,-35,'#d9d9c6',2);line(2,-20,8,-24,'#f6e4ad',1.5);oval(2,-1,7,10,gold);oval(2,-1,5.3,8,cloth)
+ if(phase>.28&&phase<.92){c.strokeStyle='#ffe8a0';c.globalAlpha=.48;c.lineWidth=3;c.beginPath();c.arc(3,0,45,-1.2,phase*2.7-.8);c.stroke()}
+ c.restore();oval(2,-23,11,12,ink);oval(2,-23,10,11,gold);oval(2,-23,8.6,9.6,cloth);line(-4,-24,2,-30,light,1.6);line(2,-30,8,-24,light,1.6);oval(2,-23,3,3,gold);oval(1,-24,1,1,'#fff')
  }
  c.restore()
 }
@@ -297,7 +300,20 @@ function cityFX(t){
  }
  for(let [x,y] of [[312,297],[934,516],[1100,509]])for(let i=0;i<8;i++){let u=(t*.26+i/8)%1;oval(x+24*u+Math.sin(t+i)*4,y-u*86,4+u*12,6+u*14,'rgba(255,238,204,'+(.19*(1-u))+')')}
 }
-function draw(){
+function draw(){let camera={scale:1,x:0,y:0},touches=new Map(),pinchDistance=0,lastPin=null
+function cameraApply(){for(let id of ['art','pins']){let e=el(id);if(e)e.style.transform='translate('+camera.x+'px,'+camera.y+'px) scale('+camera.scale+')'}}
+function cameraReset(){camera={scale:1,x:0,y:0};cameraApply()}
+function enableCamera(){
+ let a=el('scene');if(!a||a.dataset.gestures)return;a.dataset.gestures='yes'
+ a.addEventListener('pointerdown',e=>{if(e.target.closest('.pin')){lastPin=[e.clientX,e.clientY];return}a.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){let v=[...touches.values()];pinchDistance=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])}})
+ a.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;let p=touches.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];touches.set(e.pointerId,[e.clientX,e.clientY])
+ if(touches.size===1&&(e.buttons||e.pointerType==='touch')){camera.x+=dx;camera.y+=dy;cameraApply()}
+ if(touches.size===2){let v=[...touches.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(pinchDistance>0){let r=a.getBoundingClientRect(),x=(v[0][0]+v[1][0])/2-r.left,y=(v[0][1]+v[1][1])/2-r.top,z=Math.max(1,Math.min(2.7,camera.scale*d/pinchDistance));camera.x=x-(x-camera.x)*z/camera.scale;camera.y=y-(y-camera.y)*z/camera.scale;camera.scale=z;cameraApply()}pinchDistance=d}
+ })
+ for(let ev of ['pointerup','pointercancel'])a.addEventListener(ev,e=>{touches.delete(e.pointerId);if(touches.size<2)pinchDistance=0;if(lastPin){let moved=Math.hypot(e.clientX-lastPin[0],e.clientY-lastPin[1])>10;if(moved){let pin=e.target.closest('.pin');if(pin)pin.onclick=null}lastPin=null}})
+ a.addEventListener('wheel',e=>{e.preventDefault();let r=a.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=Math.max(1,Math.min(2.7,camera.scale*(e.deltaY<0?1.12:.89)));camera.x=x-(x-camera.x)*z/camera.scale;camera.y=y-(y-camera.y)*z/camera.scale;camera.scale=z;cameraApply()},{passive:false})
+}
+enableCamera();
 let map=page===1,war=page===2
 el('pins').innerHTML=''
 function pin(x,y,t,fn,on){el('pins').innerHTML+='<button class="pin '+(on?'on':'')+'" style="left:'+x/12+'%;top:'+y/7.8+'%" onclick="'+fn+'">'+t+'</button>'}
