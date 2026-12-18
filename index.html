@@ -131,7 +131,7 @@ function nextFort(){el('victory').hidden=true;go(2)}
 function homeScreen(){el('guide').hidden=true;el('intro').hidden=false}
 function launch(auto,force=false){try{audio??=new (window.AudioContext||window.webkitAudioContext)();setupSound();audio.resume();horns()}catch{el('sound').hidden=true}el('intro').hidden=true;if(!document.fullscreenElement&&!document.webkitFullscreenElement)expand()
 if(auto){backup=s;demo=true;s=start();el('stop').hidden=false;document.querySelector('main').inert=true;el('nav').inert=true;document.querySelector('header button').disabled=true
-el('game').classList.add('cinema');el('speed').hidden=false;elapsed=0;cue=0;tick=performance.now();rate=1;cameraReset();caption('حصن النور · عاصمة المملكة')}
+el('game').classList.add('cinema');el('speed').hidden=false;elapsed=0;cue=0;tick=performance.now();rate=1;cameraReset();caption('حصن النور · عاصمة المملكة');steps.forEach(clearTimeout);steps=reel.map(([at,fn])=>setTimeout(()=>{if(demo)fn()},at))}
 show();let seen=false;try{seen=localStorage.getItem(key+"-story")==="1"}catch{};if(!auto&&(force||(!seen&&!s.stage&&!s.fight)))playStory();else if(!auto&&s.fight)go(2)}
 let elapsed=0,rate=1,tick=0,cue=0
 function caption(t){el('caption').hidden=false;el('caption').textContent=t}
