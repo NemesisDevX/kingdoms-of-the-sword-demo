@@ -149,6 +149,8 @@ const el=id=>document.getElementById(id), names=['العاصمة','الخريط�
 function start(){return {r:[1800,1450,900,600],lv:[1,1,1,1,1,1],army:[55,45,40],hurt:0,leader:0,stage:0,claimed:[],gathered:0,trained:0,aids:0,chat:[],times:[0,0,0,0],reports:['وصلت قافلة العنبر إلى حصن النور. جهّز جيشك لفتح الطريق.']}}
 let s=start(),page=0,sel=0,timer
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+if(s.fight){let f=s.fight;f.gate??=160+s.stage*30;f.gateMax??=f.gate;f.tower??=95+s.stage*18;f.towerMax??=f.tower;f.target??=0;f.loss??=0;f.round??=1;f.next??=s.stage%3;f.skill??=true}
+s.orders??={};s.marchUnit??=0
 const btn=(title,fn,cls='',disabled=false)=>'<button class="'+cls+'" onclick="'+fn+'" '+(disabled?'disabled':'')+'>'+title+'</button>',card=x=>'<article>'+x+'</article>',bar=(a,b)=>'<progress max="'+b+'" value="'+a+'"></progress>',row=(a,b)=>'<div class=row><span>'+a+'</span><b>'+b+'</b></div>'
 function toast(t){clearTimeout(timer);el('note').textContent=t;el('note').style.display='block';timer=setTimeout(()=>el('note').style.display='none',2300)}
 function record(t){if(t.includes("تحرّر")||t.includes("انضم"))horns();else if(!t.includes("ضرر"))tone(730,1350,.28);s.reports.unshift(t);s.reports.length=Math.min(4,s.reports.length);toast(t);show()}
