@@ -50,12 +50,12 @@ function pay(cost){if(cost.some((v,i)=>s.r[i]<v)){toast('الموارد غير �
 function upgrade(){let v=s.lv[sel];if(v>=6||!pay([0,v*120,v*80]))return;s.lv[sel]++;record('اكتملت ترقية '+houses[sel])}
 function train(i){if(!pay([120,0,0,25]))return;let n=10+5*s.lv[1];s.army[i]+=n;s.trained+=n;record('انضم '+num(n)+' من '+units[i])}
 function heal(){let n=Math.min(s.hurt,15*s.lv[3]);if(!n||!pay([n*2]))return;s.hurt-=n;s.army[0]+=n;record('عاد '+num(n)+' إلى المشاة')}
-function gather(i){if(s.times[i]>Date.now())return toast('القافلة في الطريق. جرّب موقعًا آخر');let n=i===3?75:250+50*s.lv[4];s.times[i]=Date.now()+7000;s.r[i]+=n;s.gathered+=n;record('وصلت حمولة '+num(n)+' '+goods[i])}
+function gather(i){if(s.times[i]>Date.now())return toast('القافلة في الطريق. جرّب موقعًا آخر');let n=(i===3?75:250+50*s.lv[4])+s.rank[s.posts[2]]*(i===3?5:30);s.times[i]=Date.now()+7000;s.r[i]+=n;s.gathered+=n;record('وصلت حمولة '+num(n)+' '+goods[i])}
 function buy(i){if(pay([0,0,0,65-5*s.lv[5]])){s.r[i]+=400;record('اشتريت ٤٠٠ '+goods[i])}}
 function begin(){horns();if(s.fight||s.stage>=5||sum(s.army)<20)return;let h=105+s.stage*65;s.fight={hp:h,max:h,round:1,next:s.stage%3,loss:0,skill:true};show()}
 function strike(i){if(performance.now()-attack<1800)return;attack=performance.now();kind=i;clash();let match=s.fight;setTimeout(()=>{if(s.fight===match)resolveTurn(i)},1400)}
 function resolveTurn(i){let f=s.fight;if(!f)return;let hit=i===f.next,bonus=i===3;if(bonus&&!f.skill)return;if(bonus)f.skill=false
-let damage=Math.round((10+sum(s.army)*.09+s.lv[2]*3+s.army[s.leader]*.1)*(bonus?2:hit?1.55:.7)),loss=Math.min(sum(s.army),Math.ceil((12+s.stage*5)*(bonus?.15:hit?.42:1.5)))
+let damage=Math.round((10+4*s.rank[s.leader]+sum(s.army)*.09+s.lv[2]*3+s.army[s.leader]*.1)*[1,1.3,.85][s.plan]*(bonus?2:hit?1.55:.7)),loss=Math.min(sum(s.army),Math.max(0,Math.ceil((12+s.stage*5)*(bonus?.15:hit?.42:1.5)*[1,1.4,.65][s.plan])-s.wall-s.rank[s.posts[1]]))
 f.hp=Math.max(0,f.hp-damage);for(let k=0;k<loss;k++)s.army[s.army.indexOf(Math.max(...s.army))]--
 s.hurt+=loss;f.loss+=loss;f.round++;f.next=(f.next+1+f.round%2)%3
 if(sum(s.army)<20){delete s.fight;return record('انسحب الجيش. عالج المصابين في البيمارستان')}
@@ -125,7 +125,29 @@ for(let i=0;i<7;i++){let x=(t*29+i*25)%1400-90,y=95+Math.sin(t+i)*8+i*7;for(let 
 }
 }
 requestAnimationFrame(frame)
+const doctrines=['متوازن','اقتحام','دروع'],posts=['قيادة الجيش','حراسة الأسوار','إدارة القوافل']
+function council(){
+ s.rank??=[1,1,1];s.posts??=[s.leader,...[0,1,2].filter(i=>i!==s.leader)]
+ s.plan??=0;s.raids??=0;s.wall??=0
+}
+function appoint(i,j){
+ if(s.fight)return
+ let k=s.posts.indexOf(i);s.posts[k]=s.posts[j];s.posts[j]=i;s.leader=s.posts[0];record(heroes[i]+' · '+posts[j])
+}
+function promote(i){if(!s.fight&&s.rank[i]<5&&pay([0,0,0,70*s.rank[i]])){s.rank[i]++;record('ترقّى '+heroes[i])}}
+function fortify(){if(!s.fight&&s.wall<4&&pay([0,160,120])){s.wall++;record('اكتمل تحصين الأسوار')}}
+function campPower(){return 120+35*s.raids}
+function raid(){
+ if(s.fight||s.raids>=8||sum(s.army)<20||!pay([80]))return
+ let strength=sum(s.army)+s.rank[s.leader]*12+s.lv[2]*5
+ let won=strength>=campPower(),loss=Math.min(sum(s.army),Math.max(2,(won?10:22)-s.rank[s.posts[1]]-s.wall))
+ for(let k=0;k<loss;k++)s.army[s.army.indexOf(Math.max(...s.army))]--
+ s.hurt+=loss
+ if(won){s.raids++;s.r[3]+=100;s.r[1]+=200;horns()}else clash()
+ record((won?'غنمت ١٠٠ ذهب و٢٠٠ خشب':'فشلت الغارة')+' · إصابات '+num(loss))
+}
 function show(){
+council()
 try{if(!demo)localStorage.setItem(key,JSON.stringify(s))}catch{}
 el('nav').innerHTML=names.map((n,i)=>btn(n,'go('+i+','+(i===1?Math.min(s.stage,4):0)+')',page===i?'on':'')).join('')
 el('stock').innerHTML=goods.map((n,i)=>'<span>'+n+' <b>'+num(s.r[i])+'</b></span>').join('')+'<span>الجيش <b>'+num(sum(s.army))+'</b></span>'
@@ -139,7 +161,10 @@ else h+=btn('تدريب القوات','go(0,1)','wide')+btn('علاج المصا
 h+=gold(sel===5?'دخول السوق':'استكشف الطريق',sel===5?'go(6)':'go(1,Math.min(4,s.stage))')}
 if(page===1)h=title('طريق العنبر')+'<p>اضغط على مورد لجمعه. تعود القافلة خلال ٧ ثوانٍ.</p>'+card(row(forts[sel],sel<s.stage?'محرّر':sel>s.stage?'مغلق':'قابل للهجوم')+(sel===s.stage?gold('مواجهة الحامية','go(2)'):sel>s.stage?'حرّر '+forts[s.stage]+' أولًا':'الطريق آمن'))+btn('العودة إلى العاصمة','go(0)','wide')
 if(page===2)h=locked?title('اتّحدت الممالك')+'حرّرت الحصون الخمسة وأمّنت طريق العنبر.'+gold('عرض المكافآت','go(4)')+btn('خيارات الحملة','instructions.showModal()','wide'):title(forts[s.stage])+row('القائد',heroes[s.leader])+(f?card(row('الحامية',num(f.hp))+bar(f.hp,f.max)+row('الجولة '+num(f.round),intent[f.next])+'<p>صدّ الاندفاع، التفّ عند الدفاع، وهاجم الرماة.</p>'+actions.map((a,i)=>btn(a,'strike('+i+')','wide')).join('')+gold('ضربة القائد','strike(3)',!f.skill)+btn('انسحاب','retreat()','wide')):card(row('الحامية',num(105+s.stage*65))+row('جنودك',num(sum(s.army)))+btn('تغيير القائد','go(3)','wide')+gold('بدء القتال','begin()',sum(s.army)<20)+(sum(s.army)<20?'تحتاج ٢٠ جنديًا':'') ))+btn('الثكنات','go(0,1)','wide')
-if(page===3)h=title('مجلس القادة')+'<p>كل ١٠ جنود من تخصص القائد يضيفون نقطة ضرر قبل مضاعفة المناورة.</p>'+heroes.map((a,i)=>card(row(a,units[i])+btn(s.leader===i?'القائد الحالي':'تعيين','choose('+i+')','wide',!!f||s.leader===i))).join('')+gold('إلى المعركة','go(2)')
+if(page===0&&sel===0)h+=card(row('أسوار المدينة',num(s.wall)+' / ٤')+'<p>كل مستوى يمنع إصابة في الجولة والغارة</p>'+gold('تحصين · ١٦٠ خشب و١٢٠ حجر','fortify()',!!f||s.wall>=4))
+if(page===1)h+=card(row('معسكرات الحدود',num(s.raids)+' / ٨')+(s.raids===8?'تم تأمين الحدود':row('قوتك / المعسكر',num(sum(s.army)+s.rank[s.leader]*12+s.lv[2]*5)+' / '+num(campPower()))+'<p>تنجح لو قوتك تساوي المعسكر أو تتفوّق عليه. الغنيمة ١٠٠ ذهب و٢٠٠ خشب. فيه إصابات حتى مع الفوز.</p>'+gold('غارة سريعة · ٨٠ قمح','raid()',!!f||sum(s.army)<20)))
+if(page===2&&!locked&&!f)h=card(row('تشكيل الجيش',doctrines[s.plan])+'<p>'+['الضرر والإصابات بالمعدل الأساسي','ضرر أعلى ٣٠٪ وإصابات أعلى ٤٠٪','ضرر أقل ١٥٪ وإصابات أقل ٣٥٪'][s.plan]+'</p>'+doctrines.map((t,i)=>btn(t,'s.plan='+i+';show()',s.plan===i?'on':'')).join(''))+h
+if(page===3)h=title('ديوان القادة')+'<p>تعيين قائد يبدّل مكانه مع صاحب المنصب. تتوقف التغييرات أثناء القتال.</p>'+heroes.map((a,i)=>card(row(a+' · '+units[i],'رتبة '+num(s.rank[i]))+'<p>'+['هجوم إضافي '+num(4*s.rank[i]),'منع إصابات '+num(s.rank[i]),'زيادة الحمولة '+num(30*s.rank[i])+' أو '+num(5*s.rank[i])+' ذهب'][s.posts.indexOf(i)]+'</p>'+posts.map((t,j)=>btn((s.posts[j]===i?'✓ ':'')+t,'appoint('+i+','+j+')',s.posts[j]===i?'on wide':'wide',!!f||s.posts[j]===i)).join('')+(s.rank[i]<5?gold('ترقية · '+num(70*s.rank[i])+' ذهب','promote('+i+')',!!f):'أعلى رتبة'))).join('')+gold('إلى المعركة','go(2)')
 if(page===4)h=title('مهام الحملة')+quests().map(([t,n,m,p,j],i)=>card(row(t,num(Math.min(n,m))+' / '+num(m))+bar(n,m)+(s.claimed.includes(i)?'تم الاستلام':n>=m?gold('استلم ١٥٠ ذهب','claim('+i+')'):btn('متابعة','go('+p+','+(j||0)+')','wide')))).join('')
 if(page===5)h=title('صقور الشرق')+'<p>محادثة محلية مع حلفاء افتراضيين</p>'+card('ليلى · اجمع المؤن من الضفة الغربية قبل المعركة.'+s.chat.map(t=>'<div dir=auto>أنت · '+t.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>').join(''))+'<form onsubmit="send();return false"><input id=msg maxlength=100 placeholder="رسالتك">'+btn('إرسال','void 0','wide')+'</form>'+gold('أرسل ١٠٠ قمح مقابل ٥٠ ذهب','aid()',s.aids>=3)+row('المساعدات',num(s.aids)+' / ٣')
 if(page===6)h=title('سوق القوافل')+'<p>بذهب الحملة فقط</p>'+goods.slice(0,3).map((a,i)=>card(row('٤٠٠ '+a,num(65-s.lv[5]*5)+' ذهب')+gold('شراء','buy('+i+')'))).join('')+btn('تطوير السوق','go(0,5)','wide')
