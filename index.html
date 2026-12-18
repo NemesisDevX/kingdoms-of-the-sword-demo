@@ -1,7 +1,7 @@
 <!doctype html><html dir="rtl" lang="ar"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ممالك السيف • طريق العنبر</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#101d22;color:#f8ead1;font:16px/1.7 Tahoma,Arial}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,nav{padding:12px 3%;background:#12272e;border-bottom:1px solid #af905255}strong,h2,b{color:#ffd58b}strong{font:bold 26px Georgia,serif}button,input{font:inherit;border:1px solid #ffffff25;border-radius:7px;padding:8px 15px;background:#294049;color:inherit;cursor:pointer}button:hover,button.on{border-color:#efbf70;color:#ffda97;background:#394a46}button.gold{background:linear-gradient(#ffda8e,#d99b47);color:#25190b;font-weight:bold}button:disabled{opacity:.48;cursor:default}nav{justify-content:center;gap:5px;padding:6px}nav button{background:none;border-color:transparent}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;direction:ltr;max-width:1600px;margin:auto;padding:16px;gap:15px}aside,section{direction:rtl;min-width:0}aside,article,dialog{background:#1a3038;padding:16px;border:1px solid #a9895344;border-radius:12px;color:inherit}aside{align-self:start}article{background:#12262d;margin:10px 0;padding:12px}h2,h3,p{margin:0 0 10px}small,p{color:#bccfcf;font-size:14px}canvas{width:100%;display:block;border-radius:12px}#scene{position:relative;overflow:hidden;border:1px solid #d4ac68;border-radius:12px}.pin{position:absolute;transform:translate(-50%,-50%);background:#10222bea;color:#ffdfa3;border:1px solid #d4ac68;padding:3px 10px;box-shadow:0 4px 9px #0005;white-space:nowrap;font-size:14px}.pin.on{background:#91412b;color:white}.wide{width:100%;margin-top:8px}progress{accent-color:#dfac63;width:100%}dialog{width:min(92%,460px);color:#ffe2ab}dialog::backdrop{background:#041115bd}#note{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ffe0a3;color:#222;padding:12px 24px;border-radius:8px;z-index:3;width:max-content;max-width:95%}#stock{display:flex;gap:14px;flex-wrap:wrap}footer{text-align:center;color:#9db1b7;font-size:13px;padding:10px}input{width:100%}@media(max-width:900px){main{grid-template-columns:1fr;padding:8px;gap:6px}nav button{padding:5px 9px;font-size:14px}#stock{font-size:14px;gap:9px}.pin{font-size:12px;padding:2px 5px}header{justify-content:center}aside{grid-row:2}section article{margin-bottom:2px}strong{font-size:22px}}</style>
-<header><strong>ممالك السيف</strong><div id=stock></div><button onclick="instructions.showModal()">دليل اللعب</button></header><nav id=nav></nav>
-<main><section><div id=scene><canvas width=1200 height=780 id=art></canvas><div id=pins></div></div><article id=log></article></section><aside id=panel></aside></main><footer>طريق العنبر · حملة فردية · أعضاء التحالف شخصيات محاكاة</footer>
+<style>*{box-sizing:border-box}body{margin:0;background:#101d22;color:#f8ead1;font:16px/1.7 Tahoma,Arial}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,nav{padding:12px 3%;background:#12272e;border-bottom:1px solid #af905255}strong,h2,b{color:#ffd58b}strong{font:bold 26px Georgia,serif}button,input{font:inherit;border:1px solid #ffffff25;border-radius:7px;padding:8px 15px;background:#294049;color:inherit;cursor:pointer}button:hover,button.on{border-color:#efbf70;color:#ffda97;background:#394a46}button.gold{background:linear-gradient(#ffda8e,#d99b47);color:#25190b;font-weight:bold}button:disabled{opacity:.48;cursor:default}nav{justify-content:center;gap:5px;padding:6px}nav button{background:none;border-color:transparent}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;direction:ltr;max-width:1600px;margin:auto;padding:16px;gap:15px}aside,section{direction:rtl;min-width:0}aside,article,dialog{background:#1a3038;padding:16px;border:1px solid #a9895344;border-radius:12px;color:inherit}aside{align-self:start}article{background:#12262d;margin:10px 0;padding:12px}h2,h3,p{margin:0 0 10px}small,p{color:#bccfcf;font-size:14px}canvas{width:100%;display:block;border-radius:12px}#scene{position:relative;overflow:hidden;border:1px solid #d4ac68;border-radius:12px}.pin{position:absolute;transform:translate(-50%,-50%);background:#10222bea;color:#ffdfa3;border:1px solid #d4ac68;padding:3px 10px;box-shadow:0 4px 9px #0005;white-space:nowrap;font-size:14px}.pin.on{background:#91412b;color:white}.wide{width:100%;margin-top:8px}progress{accent-color:#dfac63;width:100%}dialog{width:min(92%,460px);color:#ffe2ab}dialog::backdrop{background:#041115bd}#note{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#ffe0a3;color:#222;padding:12px 24px;border-radius:8px;z-index:3;width:max-content;max-width:95%}#stock{display:flex;gap:14px;flex-wrap:wrap}footer{text-align:center;color:#9db1b7;font-size:13px;padding:10px}input{width:100%}@media(max-width:900px){main{grid-template-columns:1fr;padding:8px;gap:6px}nav button{padding:5px 9px;font-size:14px}#stock{font-size:14px;gap:9px}.pin{font-size:12px;padding:2px 5px}header{justify-content:center}aside{grid-row:2}section article{margin-bottom:2px}strong{font-size:22px}}body{background:radial-gradient(ellipse at top,#23383a,#081216 80%);min-height:100vh}header,nav{background:#0b191dd9;border-color:#bb93584d}header{padding:9px 2%}strong{font-size:30px;text-shadow:0 2px 8px #000}aside,article,dialog{background:linear-gradient(145deg,#203737,#0e2024);border-color:#bf975257;box-shadow:0 9px 25px #0003}aside article{background:#09191c80}button{background:linear-gradient(#284145,#192c31);border-radius:5px}#stock span{border-right:1px solid #bf97525c;padding-right:14px}nav button.on{background:linear-gradient(#493c28,#241f18);border-color:#d7ac67}.pin{font-weight:bold;background:linear-gradient(#263a39f5,#08191dfa);border-radius:4px;box-shadow:0 2px 8px #000a,inset 0 0 0 2px #0004;padding:4px 13px}.pin.on,.pin:hover{background:linear-gradient(#b04f2b,#722713);border-color:#ffdf89;color:white}#scene{box-shadow:0 12px 32px #0006}#log{font-size:14px}#log div:not(.row){color:#c0cec9}#log div:nth-child(n+5){display:none}progress{height:8px}main{grid-template-columns:minmax(0,1fr) 296px}#scene:fullscreen{background:#081216;display:grid;place-items:center}#scene:fullscreen canvas{max-height:100vh;object-fit:contain}@media(max-width:900px){main{grid-template-columns:1fr}.pin{font-size:12px;padding:2px 5px}#stock{order:3;justify-content:center}#stock span{padding-right:4px}header{justify-content:space-around}nav{gap:1px}nav button{padding:4px 6px}#log{padding:7px}aside{padding:12px}} </style>
+<header><strong>ممالك السيف</strong><div id=stock></div><button onclick="instructions.showModal()">دليل اللعب</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">ملء الشاشة</button></header><nav id=nav></nav>
+<main><section><div id=scene><canvas width=1800 height=1170 id=art></canvas><div id=pins></div></div><article id=log></article></section><aside id=panel></aside></main><footer>طريق العنبر · حملة فردية · أعضاء التحالف شخصيات محاكاة</footer>
 <dialog id=instructions><h2>افتح طريق العنبر</h2><p>حرّر الحصون الخمسة. اجمع المؤن من الخريطة ودرّب الجنود في الثكنات. اختر قائدًا، ثم اقرأ نية الخصم قبل كل جولة. صدّ الاندفاع والتفّ حول الدفاع وهاجم الرماة. تتراكم إصاباتك بين المعارك، فعد للعلاج. يُحفظ تقدمك على هذا الجهاز عند توفر التخزين.</p><button onclick="instructions.close()">متابعة</button> <button onclick="if(confirm('مسح تقدم الحملة وبدء لعبة جديدة؟')){s=start();page=0;instructions.close();show()}">حملة جديدة</button></dialog><div id=note role=status></div>
 <script>
 const el=id=>document.getElementById(id), names=['العاصمة','الخريطة','المعركة','القادة','المهام','التحالف','السوق'], forts=['بوابة الرمل','مخاضة النهر','مضيق الصوان','برج الصقور','قلعة العنبر'], houses=['القصر','الثكنات','دار الحكمة','البيمارستان','المزارع','السوق'], units=['المشاة','الرماة','الفرسان'], heroes=['ليلى السهل','زيد القنّاص','سالم الريح'],goods=['قمح','خشب','حجر','ذهب'],actions=['صدّ','التفاف','هجوم'],intent=['اندفاع','دفاع','رماية'],key='amber-v1',num=n=>n.toLocaleString('ar-EG'),sum=a=>a.reduce((x,y)=>x+y,0)
@@ -19,7 +19,8 @@ function heal(){let n=Math.min(s.hurt,15*s.lv[3]);if(!n||!pay([n*2]))return;s.hu
 function gather(i){if(s.times[i]>Date.now())return toast('القافلة في الطريق. جرّب موقعًا آخر');let n=i===3?75:250+50*s.lv[4];s.times[i]=Date.now()+7000;s.r[i]+=n;s.gathered+=n;record('وصلت حمولة '+num(n)+' '+goods[i])}
 function buy(i){if(pay([0,0,0,65-5*s.lv[5]])){s.r[i]+=400;record('اشتريت ٤٠٠ '+goods[i])}}
 function begin(){if(s.fight||s.stage>=5||sum(s.army)<20)return;let h=105+s.stage*65;s.fight={hp:h,max:h,round:1,next:s.stage%3,loss:0,skill:true};show()}
-function strike(i){let f=s.fight;if(!f)return;let hit=i===f.next,bonus=i===3;if(bonus&&!f.skill)return;if(bonus)f.skill=false
+function strike(i){if(performance.now()-attack<1800)return;attack=performance.now();kind=i;setTimeout(()=>resolveTurn(i),1400)}
+function resolveTurn(i){let f=s.fight;if(!f)return;let hit=i===f.next,bonus=i===3;if(bonus&&!f.skill)return;if(bonus)f.skill=false
 let damage=Math.round((10+sum(s.army)*.09+s.lv[2]*3+s.army[s.leader]*.1)*(bonus?2:hit?1.55:.7)),loss=Math.min(sum(s.army),Math.ceil((12+s.stage*5)*(bonus?.15:hit?.42:1.5)))
 f.hp=Math.max(0,f.hp-damage);for(let k=0;k<loss;k++)s.army[s.army.indexOf(Math.max(...s.army))]--
 s.hurt+=loss;f.loss+=loss;f.round++;f.next=(f.next+1+f.round%2)%3
@@ -30,28 +31,51 @@ function quests(){return [['درّب ٣٠ جنديًا',s.trained,30,0,1],['اج
 function claim(i){let q=quests()[i];if(q[1]<q[2]||s.claimed.includes(i))return;s.claimed.push(i);s.r[3]+=150;record('استلمت ١٥٠ ذهبًا')}
 function aid(){if(s.aids>=3||!pay([100]))return;s.aids++;s.r[3]+=50;record('كافأك التحالف بخمسين ذهبًا')}
 function send(){let t=el('msg').value.trim();if(!t)return;s.chat.push(t);s.chat=s.chat.slice(-4);show()}
-const c=el('art').getContext('2d')
-function poly(pts,color){c.fillStyle=color;c.beginPath();pts.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fill()}
+const c=el('art').getContext('2d'),imgs=['city','battle','realm'].map(n=>{let img=new Image;img.src=n+'.webp';return img})
+let attack=-5000,kind=0,last=0,patrol=[],cache=document.createElement('canvas')
+cache.width=1800;cache.height=1170
+function line(x,y,u,v,color,w){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
 function oval(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,7);c.fill()}
-function line(a,b,d,e,col,w){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()}
-function tower(x,y,r,h,col){oval(x+12,y+8,r*1.5,r*.58,'#51392750');let g=c.createLinearGradient(x-r,0,x+r,0);g.addColorStop(0,'#ffe3a0');g.addColorStop(.45,'#e7aa60');g.addColorStop(1,'#875030');c.fillStyle=g;c.fillRect(x-r,y-h,r*2,h);oval(x,y,r,r*.34,g);oval(x,y-h,r*1.08,r*.45,'#73422a');oval(x,y-h-r*.17,r,r*.74,col);oval(x-r*.24,y-h-r*.52,r*.44,r*.25,'#ffffff30');line(x,y-h-r*.84,x,y-h-r*1.56,'#ffeab0',4);oval(x,y-h-r*1.5,5,5,'#ffd774');for(let j=-1;j<=1;j++)line(x+j*r*.6,y-h*.58,x+j*r*.6,y-h*.32,'#583d2f',r*.16)}
-function castle(x,y,r,col){for(let j of [-1,1])tower(x+j*r*.68,y-r*.34,r*.26,r*.72,col);tower(x,y-r*.12,r*.55,r*.85,col);for(let j of [-1,1])tower(x+j*r*.55,y+r*.13,r*.25,r*.58,col);line(x,y-r*.31,x,y,'#492e22',r*.25)}
+function shape(col,...pts){c.fillStyle=col;c.beginPath();for(let p of pts)c.lineTo(...p);c.closePath();c.fill()}
+function soldier(x,y,z,dir,t,move,type,hit,enemy=false){
+let step=Math.sin(t*11+x*.031)*move,bob=Math.abs(step)*2+Math.sin(t*3+x)*.6,cloth=enemy?'#a3261d':'#086471',light=enemy?'#fc6240':'#42d8db',dark='#211b1a',gold='#ffc566'
+c.save();c.translate(x,y);c.scale(dir*z,z);oval(2,0,13,4,'#371d1490')
+if(type===2){
+for(let i=0;i<4;i++)line(i<2?-9:9,-16,(i<2?-10:10)+(i%2?1:-1)*step*7,-1,dark,3)
+oval(0,-16,17,8,'#64351e');line(10,-17,17,-30,'#783e22',10);line(15,-32,25,-27,'#4a2718',7);line(-14,-20,-23,-9+step*3,dark,4);line(14,-28,20,-25,gold,2);c.translate(0,-13)}
+for(let i of [-1,1]){line(i*3,-15,i*(4+step*5),-3+Math.max(0,i*step)*4,dark,5)}
+c.translate(0,-bob);shape(cloth,[-5,-32],[-13-move*5,-9],[-1,-13],[6,-23]);oval(0,-23,7,11,dark);line(0,-28,0,-17,'#778081',10);line(-6,-18,6,-18,gold,2);oval(1,-36,6,7,'#512d1e');oval(0,-39,7,5,'#353536');line(-6,-39,7,-39,gold,2);line(2,-42,-6,-46+bob,light,3);line(3,-35,6,-35,'#fec884',1.5)
+let a=hit*16;line(2,-28,11+a,-22,cloth,5)
+if(type===1){c.strokeStyle='#492411';c.lineWidth=2;c.beginPath();c.arc(3,-23,16,-1.36,1.36);c.stroke();line(6,-39,6,-7,'#ffda94',1)}
+else {line(5,-9,16+a*1.7,-55+a*2,'#492419',2);line(16+a*1.7,-55+a*2,18+a*1.9,-62+a*2.4,'#ffefcc',3);oval(4,-22,9,11,gold);oval(4,-22,7.5,9.5,cloth);oval(5,-23,3,3,gold)}
+c.restore()}
 function draw(){
-let map=page===1,war=page===2,seed=37,rand=()=>((seed=seed*16807%2147483647)/2147483647),g=c.createLinearGradient(0,0,0,780);g.addColorStop(0,'#a0502b');g.addColorStop(.32,'#e2ad64');g.addColorStop(1,'#c58b49');c.fillStyle=g;c.fillRect(0,0,1200,780)
-for(let i=0;i<65;i++){let x=rand()*1300,y=rand()*130;poly([[x-120,y],[x,y-130],[x+120,y]],'#904929');poly([[x-120,y],[x,y-130],[x+30,y]],'#c17742')}
-for(let i=0;i<4500;i++)oval(rand()*1200,rand()*780,rand()*7,rand()*2,i%2?'#fff7ba34':'#69371722')
-for(let y=0;y<780;y++){let x=map?550+185*Math.sin(y/130):85+94*Math.sin(y/120);for(let [w,col] of [[79,'#8a954f'],[58,'#f2d58b'],[49,'#216f75'],[43,'#3a9995']]){c.fillStyle=col;c.fillRect(x-w,y,w*2,2)}if(y%7===0)line(x-32+rand()*45,y,x+27,y,'#98e2c9',1)}
-for(let i=0;i<180;i++){let x=rand()*1200,y=rand()*760;if(x>125&&x<1090&&y>110&&y<700)continue;line(x,y,x-4,y-30,'#634124',5);for(let j=0;j<7;j++){let a=j*.9;poly([[x-4,y-30],[x+Math.cos(a)*15,y-42+Math.sin(a)*14],[x+Math.cos(a)*29,y-26+Math.sin(a)*20]],j%2?'#385638':'#728042')}}
+let map=page===1,war=page===2
 el('pins').innerHTML=''
 function pin(x,y,t,fn,on){el('pins').innerHTML+='<button class="pin '+(on?'on':'')+'" style="left:'+x/12+'%;top:'+y/7.8+'%" onclick="'+fn+'">'+t+'</button>'}
-let pts=map?[[220,215],[474,345],[745,220],[965,389],[704,587]]:[[600,236],[316,405],[889,380],[590,516],[290,635],[930,640]]
-if(war){for(let j of [0,1]){let n=j?s.fight?.hp??(s.stage<5?105+s.stage*65:0):sum(s.army);for(let i=0;i<Math.min(80,Math.ceil(n/3));i++){let x=(j?860:345)+(i%8)*26-95+(j?-1:1)*(s.fight?90:0),y=196+Math.floor(i/8)*47;oval(x,y,17,8,'#53351765');line(x,y,x,y-25,'#492b1e',12);line(x+8,y,x+15,y-52,'#473329',3);oval(x,y-33,9,10,'#ffe2a6');oval(x,y-16,12,14,j?'#922f24':'#115460');oval(x,y-16,4,5,'#fbd07c')}pin(j?895:305,690,(j?'الحامية ':'جيشك ')+num(n),j?'go(1)':'go(0,1)')}}
-else{
-for(let i=1;i<pts.length;i++){let a=pts[map?i-1:0],b=pts[i];line(...a,...b,'#915d38',29);line(...a,...b,'#f1ce8b',22)}
-if(!map)for(let i=0;i<100;i++){let x=210+rand()*820,y=150+rand()*530;if(pts.some(([a,b])=>Math.hypot(x-a,y-b)<120))continue;tower(x,y,10+rand()*10,22,'#ab5c35')}
-pts.forEach(([x,y],i)=>{castle(x,y,map?61:i?82:113,map&&i>=s.stage?'#9e392b':'#17676b');pin(x,y+46,map?(i<s.stage?'✓ ':'')+forts[i]:houses[i]+' '+num(s.lv[i]),map?'go(1,'+i+')':'go(0,'+i+')',sel===i)})
-if(map)[[245,508],[476,660],[954,154],[980,625]].forEach(([x,y],i)=>{oval(x,y,60,28,'#77864b');for(let k=0;k<8;k++)oval(x+rand()*70-35,y-rand()*30,14,19,['#f3c544','#355936','#a69884','#ffbf35'][i]);pin(x,y+32,'جمع '+goods[i],'gather('+i+')')})
-}}
+if(war){pin(260,695,'جيشك · '+num(sum(s.army)),'go(0,1)');pin(940,695,'الحامية · '+num(s.fight?.hp??(s.stage<5?105+s.stage*65:0)),'go(1,Math.min(s.stage,4))');return}
+let pts=map?[[146,145],[285,374],[875,174],[1050,410],[599,683]]:[[655,195],[266,331],[1020,328],[644,458],[199,600],[1020,582]]
+pts.forEach(([x,y],i)=>pin(x,y,map?(i<s.stage?'✓ ':'')+forts[i]:houses[i]+'  ·  '+num(s.lv[i]),map?'go(1,'+i+')':'go(0,'+i+')',sel===i))
+if(map)[[788,373],[423,208],[935,556],[238,600]].forEach(([x,y],i)=>pin(x,y,'جمع '+goods[i],'gather('+i+')'))
+}
+function frame(ms){requestAnimationFrame(frame);if(ms-last<30)return;last=ms
+let t=ms/1000,war=page===2,map=page===1,img=imgs[war?1:map?2:0]
+if(!img.naturalWidth)return
+c.setTransform(1.5,0,0,1.5,0,0);c.drawImage(img,0,0,1200,780)
+if(war){
+let u=Math.min(1,(ms-attack)/1800),rush=Math.sin(u*Math.PI)**2,hit=Math.sin(u*Math.PI*7)**2*rush
+for(let row=0;row<10;row++)for(let side=0;side<2;side++)for(let col=0;col<6;col++){
+let d=side?-1:1,n=side?s.fight?.hp??(s.stage<5?105+s.stage*65:0):sum(s.army)
+if(row*6+col>=Math.min(60,Math.ceil(n*.42)))continue
+let x=600-d*((s.fight?162:270)+col*34-(kind===0&&!side?36:kind===0?250:143)*rush+Math.sin(t*2+row)*3),y=222+row*42+col*4+(kind===1&&!side?Math.cos(row*.35)*75*rush:0)
+soldier(x,y,.84+y/1900,d,t+row+side,rush+.08,col>3?1:row%5===0?2:0,hit,side)}
+if(u<1)for(let i=0;i<24;i++){let p=(u*1.4+i*.013)%1,x=290+p*620,y=224+i*17-380*p*(1-p);line(x-22,y+13*(1-2*p),x,y,'#2a1d11',2);oval(x,y,3,2,'#ffcf73');if(rush>.6)oval(600+Math.sin(i*37+t)*52,190+i*19,5,3,'#fff0a5')}
+}else if(!map){
+for(let [x,y,X,Y] of [[339,437,524,275],[531,280,805,278],[838,304,920,401],[933,402,725,565],[539,593,382,475]]){for(let i=0;i<5;i++){let p=(t*.054+i*.06+x/500)%1;soldier(x+(X-x)*p,y+(Y-y)*p,.46,Math.sign(X-x)||1,t+i,1,0,0)}}
+for(let i=0;i<7;i++){let x=(t*29+i*25)%1400-90,y=95+Math.sin(t+i)*8+i*7;for(let d of [-1,1])line(x,y,x+9*d,y+Math.sin(t*5+i)*5,'#34291fbb',2)}
+}
+}
+requestAnimationFrame(frame)
 function show(){
 try{localStorage.setItem(key,JSON.stringify(s))}catch{}
 el('nav').innerHTML=names.map((n,i)=>btn(n,'go('+i+','+(i===1?Math.min(s.stage,4):0)+')',page===i?'on':'')).join('')
@@ -72,5 +96,5 @@ if(page===5)h=title('صقور الشرق')+'<p>محادثة محلية مع حل
 if(page===6)h=title('سوق القوافل')+'<p>بذهب الحملة فقط</p>'+goods.slice(0,3).map((a,i)=>card(row('٤٠٠ '+a,num(65-s.lv[5]*5)+' ذهب')+gold('شراء','buy('+i+')'))).join('')+btn('تطوير السوق','go(0,5)','wide')
 el('panel').innerHTML=h;el('log').innerHTML=row(locked?'اكتملت الحملة':'الهدف التالي · '+forts[s.stage],num(s.stage)+' / ٥')+bar(s.stage,5)+s.reports.map(t=>'<div>'+t+'</div>').join('')}
 function choose(i){if(!s.fight){s.leader=i;show()}}
-function retreat(){delete s.fight;page=0;sel=3;record('عدت إلى العاصمة مع الناجين')}
+function retreat(){if(performance.now()-attack<1800)return;delete s.fight;page=0;sel=3;record('عدت إلى العاصمة مع الناجين')}
 show()</script></html>
