@@ -17,6 +17,7 @@ header,nav{padding:4px 1%;flex-wrap:nowrap;gap:4px}#stock{order:0;flex-wrap:nowr
 #prologue:after{content:'';position:absolute;bottom:0;left:0;height:3px;background:#ffca6d;animation:storyline 11.4s linear both}
 @keyframes chapter{0%,100%{opacity:0}14%,89%{opacity:1}}
 @keyframes storyline{from{width:0}to{width:100%}}
+#caption{position:absolute;top:8%;left:50%;transform:translateX(-50%);z-index:8;background:linear-gradient(100deg,#111b22dc,#3c2918ed,#111b22dc);border:1px solid #e8bd73;border-radius:28px;padding:10px 25px;color:#ffe2a5;font-weight:bold;box-shadow:0 5px 24px #000a;white-space:nowrap;animation:rise .45s ease-out}
 #victory{overflow:auto;place-content:safe center}#victory article{max-width:96cqw;margin:auto}#victory button{margin:3px}
 @container(max-height:500px){#victory article{padding:2cqh}#victory h2{font-size:6cqh}#victory p{margin:1cqh}#intro{gap:1.5cqh}#intro button{padding:6px 11px}}
 #game:not(.cinema) nav{order:3;justify-content:space-evenly;background:linear-gradient(#28231d,#100f10);padding:2px}
@@ -39,7 +40,7 @@ main>aside#panel{grid-column:2;grid-row:1}main>section{grid-column:1;grid-row:1}
 @container(max-height:520px){#game:not(.cinema) main{grid-template-rows:minmax(0,1fr)}#log{display:none}#panel .chief{margin:0}#panel .chief .portrait{width:31px}#panel article{padding:4px}#panel h2{font-size:15px}#panel .wide{margin-top:3px}#panel .landmark{height:54px}#panel button.wide{padding:4px}#panel .row{gap:3px}#panel button[onclick^="strike"]{width:49%;font-size:12px;vertical-align:middle}#panel .chief+article button{padding:4px 6px}}
 #scene{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#scene:active{cursor:grabbing}#art,#pins{transform-origin:0 0;will-change:transform}#pins{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}#pins{pointer-events:none}#pins .pin{pointer-events:auto}
 </style>
-<div id=game><div id=prologue hidden><section><svg viewBox="0 0 200 180" fill="none" stroke="#f2be61" stroke-width="3"><circle cx="100" cy="90" r="78" stroke-dasharray="2 5"/><circle cx="100" cy="90" r="69"/><path d="M36 28L148 140M164 28L52 140M40 116L74 148M160 116L126 148" stroke-width="7"/><path fill="#0e4243" d="M100 23L153 50Q154 128 100 154Q46 128 47 50Z"/><path fill="#efbb60" d="M69 68L85 80L100 51L115 80L131 68L123 97H77Z"/><path d="M79 104H121M100 114V135"/></svg><h2>ممالك السيف</h2></section><section><h2>حصن النور</h2><span>كانت قوافل العنبر تعبر الوادي بأمان</span></section><section><h2>خمسة حصون سقطت</h2><span>انقطع الطريق وحوصرت العاصمة</span></section><section><h2>ارفع رايتك</h2><span>جيشك ينتظر أمرك عند بوابة الرمل</span></section><button onclick="endStory()">تخطّي المقدمة</button></div><div hidden id=victory></div><div hidden id=caption></div><button hidden id=speed onclick="rate=rate===1?1.5:rate===1.5?.75:1;this.textContent=rate+'×'">1×</button><div id=intro>حملة طريق العنبر<h1>ممالك السيف</h1>قُد جيشك وحرّر الحصون الخمسة<div><button class=gold id=enterGame onclick="launch(false)">ابدأ اللعب</button><button onclick="launch(true)">شاهد المعركة</button><button onclick="launch(false,true)">شاهد المقدمة</button></div><small>لفّ الهاتف بالعرض لأفضل تجربة مع الصوت</small></div><button hidden id=stop onclick="stopDemo()">إنهاء العرض</button><header><strong>ممالك السيف</strong><div id=stock></div><button onclick="el('guide').hidden=false">دليل اللعب</button><button id=sound onclick="mute()">كتم الصوت</button><button onclick="expand()">⛶</button></header><nav id=nav></nav>
+<div id=game><div id=prologue hidden><section><svg viewBox="0 0 200 180" fill="none" stroke="#f2be61" stroke-width="3"><circle cx="100" cy="90" r="78" stroke-dasharray="2 5"/><circle cx="100" cy="90" r="69"/><path d="M36 28L148 140M164 28L52 140M40 116L74 148M160 116L126 148" stroke-width="7"/><path fill="#0e4243" d="M100 23L153 50Q154 128 100 154Q46 128 47 50Z"/><path fill="#efbb60" d="M69 68L85 80L100 51L115 80L131 68L123 97H77Z"/><path d="M79 104H121M100 114V135"/></svg><h2>ممالك السيف</h2></section><section><h2>حصن النور</h2><span>كانت قوافل العنبر تعبر الوادي بأمان</span></section><section><h2>خمسة حصون سقطت</h2><span>انقطع الطريق وحوصرت العاصمة</span></section><section><h2>ارفع رايتك</h2><span>جيشك ينتظر أمرك عند بوابة الرمل</span></section><button onclick="endStory()">تخطّي المقدمة</button></div><div hidden id=victory></div><div hidden id=caption></div><button hidden id=speed onclick="rate=rate===1?1.5:rate===1.5?.75:1;this.textContent=rate+'×'">1×</button><div id=intro>حملة طريق العنبر<h1>ممالك السيف</h1>قُد جيشك وحرّر الحصون الخمسة<div><button class=gold id=enterGame onclick="launch(false)">ابدأ اللعب</button><button onclick="launch(true)">شاهد المعركة</button><button onclick="launch(false,true)">شاهد المقدمة</button><button class=gold onclick="launch(true,true)">جولة المستثمر</button></div><small>لفّ الهاتف بالعرض لأفضل تجربة مع الصوت</small></div><button hidden id=stop onclick="stopDemo()">إنهاء الجولة</button><header><strong>ممالك السيف</strong><div id=stock></div><button onclick="el('guide').hidden=false">دليل اللعب</button><button id=sound onclick="mute()">كتم الصوت</button><button onclick="expand()">⛶</button></header><nav id=nav></nav>
 <main><section><div id=scene><canvas width=1800 height=1170 id=art></canvas><div id=pins></div></div><article id=log></article></section><aside id=panel></aside></main><footer>طريق العنبر · حملة فردية · أعضاء التحالف شخصيات محاكاة</footer>
 <div id=guide hidden><article><h2>افتح طريق العنبر</h2><p>حرّر الحصون الخمسة. اجمع المؤن من الخريطة ودرّب الجنود في الثكنات. اختر قائدًا، ثم اقرأ نية الخصم قبل كل جولة. صدّ الاندفاع والتفّ حول الدفاع وهاجم الرماة. تتراكم إصاباتك بين المعارك، فعد للعلاج. يُحفظ تقدمك على هذا الجهاز عند توفر التخزين.</p><button onclick="el('guide').hidden=true">متابعة</button> <button onclick="if(confirm('مسح تقدم الحملة وبدء لعبة جديدة؟')){s=start();page=0;sel=0;el('guide').hidden=true;show()}">حملة جديدة</button> <button onclick="homeScreen()">شاشة البداية</button></article></div><div id=note role=status></div>
 </div><script src="atlas9.js"></script><script>
@@ -130,19 +131,37 @@ function nextFort(){el('victory').hidden=true;go(2)}
 function homeScreen(){el('guide').hidden=true;el('intro').hidden=false}
 function launch(auto,force=false){try{audio??=new (window.AudioContext||window.webkitAudioContext)();setupSound();audio.resume();horns()}catch{el('sound').hidden=true}el('intro').hidden=true;if(!document.fullscreenElement&&!document.webkitFullscreenElement)expand()
 if(auto){backup=s;demo=true;s=start();el('stop').hidden=false;document.querySelector('main').inert=true;el('nav').inert=true;document.querySelector('header button').disabled=true
-el('game').classList.add('cinema');el('speed').hidden=false;elapsed=0;cue=0;tick=performance.now();caption('حصن النور · عاصمة المملكة')}
+el('game').classList.add('cinema');el('speed').hidden=false;elapsed=0;cue=0;tick=performance.now();rate=1;cameraReset();caption('حصن النور · عاصمة المملكة')}
 show();let seen=false;try{seen=localStorage.getItem(key+"-story")==="1"}catch{};if(!auto&&(force||(!seen&&!s.stage&&!s.fight)))playStory();else if(!auto&&s.fight)go(2)}
 let elapsed=0,rate=1,tick=0,cue=0
 function caption(t){el('caption').hidden=false;el('caption').textContent=t}
-const reel=[[2900,()=>{go(0,1);caption('الثكنات · تجهيز المشاة')}],[4700,()=>{train(0);caption('انضم ١٥ جنديًا للجيش')}],[6800,()=>{go(1);caption('طريق العنبر · خمسة حصون')}],[9700,()=>{go(2);caption('بوابة الرمل · مواجهة الحامية')}],[12000,()=>{begin();caption('استعدّ لصدّ الاندفاع')}],[14100,()=>{strike(0);caption('ثبات المشاة · صدّ الاندفاع')}],[18100,()=>{strike(3);caption('ضربة القائد')}],[26000,()=>stopDemo()]]
-setInterval(()=>{if(demo)advance(performance.now())},50)
+function tourCamera(x,y,z=1.18){
+ camera.scale=z
+ let r=el('scene').getBoundingClientRect()
+ camera.x=r.width*.5-x/1200*r.width*z
+ camera.y=r.height*.5-y/780*r.height*z
+ cameraApply()
+}
+const reel=[
+[1200,()=>{caption('حصن النور · عاصمة ممالك السيف');tourCamera(655,195,1.28)}],
+[4400,()=>{go(0,0);s.lv[0]=2;builtLot=0;builtAt=performance.now()/1000;show();caption('طوّر القصر · تتغير معالم المدينة') ;tourCamera(655,195,1.55)}],
+[8200,()=>{go(0,1);s.r[0]=1800;s.army=[55,45,40];train(0);caption('جهّز المشاة والرماة والفرسان');}],
+[12000,()=>{go(1);caption('خريطة طريق العنبر · حصون وموارد');tourCamera(285,374,1.18)}],
+[15800,()=>{s.orders??={};s.orders[2]={sx:650,sy:545,x:875,y:174,at:performance.now()};s.marchUnit=2;go(1);caption('تحرك فرسان الطليعة نحو الحصن')}],
+[20100,()=>{go(2);begin();caption('بدأ حصار بوابة الرمل · برج الرماة يردّ النار')}],
+[23100,()=>{if(s.fight){s.fight.target=2;strike(1);caption('استهدف برج الرماة لتقليل نيران العدو')}}],
+[26800,()=>{if(s.fight){s.fight.target=1;strike(0);caption('وجّه الكتائب إلى بوابة الحصن')}}],
+[30100,()=>{if(s.fight){s.fight.target=1;strike(3);caption('انهارت البوابة · اندفعت قوات المملكة')}}],
+[35400,()=>{if(s.fight){s.stage=5;s.r[3]+=460;s.r[0]+=350;let loss=s.fight.loss||12;s.fight=null;page=2;show();caption('انتصار · فُتح طريق العنبر');celebrate('قلعة العنبر',460,loss);el('victory').querySelector('article').insertAdjacentHTML('beforeend',btn('إنهاء جولة المستثمرين','stopDemo()','gold wide'))}}],
+[47500,()=>{if(demo)stopDemo()}]
+]
 function advance(ms){if(!demo)return;elapsed+=Math.min(500,ms-tick)*rate;tick=ms;if(cue<reel.length&&elapsed>=reel[cue][0])reel[cue++][1]()}
 function celebrate(name,reward,loss){if(s.stage===5){[196,246.94,293.66,392,493.88,587.33].forEach((f,i)=>tone(f,f,1.7,.09,i*.23,'triangle'))}
 el('caption').hidden=true;el('note').style.display='none'
 el('victory').innerHTML='<article>طريق العنبر · '+num(s.stage)+' / ٥<h2>تحرّر '+name+'</h2><p>غنائم المعركة</p><b>'+num(reward)+' ذهب　 •　 ٣٥٠ قمح</b><p>المصابون '+num(loss)+'　 •　 المتبقون '+num(sum(s.army))+'</p>'+(demo?'':btn('العودة للعاصمة',"finish(0)",'gold')+' '+btn('خريطة الحملة',"finish(1)")+(s.stage<5?btn('التالي · '+forts[s.stage],'nextFort()','gold'):'<p>اتّحدت الممالك وعادت القوافل إلى حصن النور</p>'))+'</article>'
 el('victory').hidden=false}
 function finish(p){el('victory').hidden=true;browse(p)}
-function stopDemo(){el('game').classList.remove('cinema');for(let id of ['speed','caption','victory'])el(id).hidden=true;steps.forEach(clearTimeout);steps=[];s=backup;demo=false;attack=-5000;el('stop').hidden=true;document.querySelector('main').inert=false;el('nav').inert=false;document.querySelector('header button').disabled=false;go(0);el('intro').hidden=false}
+function stopDemo(){cameraReset();el('game').classList.remove('cinema');for(let id of ['speed','caption','victory'])el(id).hidden=true;steps.forEach(clearTimeout);steps=[];s=backup;demo=false;attack=-5000;el('stop').hidden=true;document.querySelector('main').inert=false;el('nav').inert=false;document.querySelector('header button').disabled=false;go(0);el('intro').hidden=false}
 setInterval(()=>{if(audio&&page===2&&s.fight&&!document.hidden)tone(92,38,.26,.07)},620)
 
 const el=id=>document.getElementById(id), names=['العاصمة','الخريطة','المعركة','القادة','المهام','التحالف','السوق'], forts=['بوابة الرمل','مخاضة النهر','مضيق الصوان','برج الصقور','قلعة العنبر'], houses=['القصر','الثكنات','دار الحكمة','البيمارستان','المزارع','السوق'], units=['المشاة','الرماة','الفرسان'], heroes=['ليلى السهل','زيد القنّاص','سالم الريح'],goods=['قمح','خشب','حجر','ذهب'],actions=['صدّ','التفاف','هجوم'],intent=['اندفاع','دفاع','رماية'],key='amber-v1',num=n=>n.toLocaleString('ar-EG'),sum=a=>a.reduce((x,y)=>x+y,0)
