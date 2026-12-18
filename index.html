@@ -165,14 +165,14 @@ function train(i){if(!pay([120,0,0,25]))return;let n=10+5*s.lv[1];s.army[i]+=n;s
 function heal(){let n=Math.min(s.hurt,15*s.lv[3]);if(!n||!pay([n*2]))return;s.hurt-=n;s.army[0]+=n;record('عاد '+num(n)+' إلى المشاة')}
 function gather(i){if(s.times[i]>Date.now())return toast('القافلة في الطريق. جرّب موقعًا آخر');let n=(i===3?75:250+50*s.lv[4])+s.rank[s.posts[2]]*(i===3?5:30);s.times[i]=Date.now()+7000;s.r[i]+=n;s.gathered+=n;record('وصلت حمولة '+num(n)+' '+goods[i])}
 function buy(i){if(pay([0,0,0,65-5*s.lv[5]])){s.r[i]+=400;record('اشتريت ٤٠٠ '+goods[i])}}
-function begin(){horns();if(s.fight||s.stage>=5||sum(s.army)<20)return;let h=105+s.stage*65;s.fight={hp:h,max:h,round:1,next:s.stage%3,loss:0,skill:true};show()}
+function begin(){horns();if(s.fight||s.stage>=5||sum(s.army)<20)return;let h=105+s.stage*65;s.fight={hp:h,max:h,gate:160+s.stage*30,gateMax:160+s.stage*30,tower:95+s.stage*18,towerMax:95+s.stage*18,target:0,round:1,next:s.stage%3,loss:0,skill:true};show()}
 function strike(i){if(performance.now()-attack<1800)return;attack=performance.now();kind=i;if(i===3){tone(110,55,.75,.19);tone(147,73,.9,.13,.12);texture(1100,95,.35,.28,.2);setTimeout(()=>texture(260,60,.7,.31),530)}else if(i===0){tone(175,74,.5,.12);setTimeout(()=>{tone(1030,230,.22,.12);texture(3600,420,.19,.19)},410)}else if(i===1){tone(300,120,.32,.12);setTimeout(()=>{tone(1380,410,.3,.14);texture(2100,440,.3,.17)},310)}else{tone(430,90,.4,.14);texture(6000,900,.32,.18)}clash();let match=s.fight;setTimeout(()=>{if(s.fight===match)resolveTurn(i)},1400)}
 let impact=null;function resolveTurn(i){let f=s.fight;if(!f)return;let hit=i===f.next,bonus=i===3;if(bonus&&!f.skill)return;if(bonus)f.skill=false
 let damage=Math.round((10+4*s.rank[s.leader]+sum(s.army)*.09+s.lv[2]*3+s.army[s.leader]*.1)*[1,1.3,.85][s.plan]*(bonus?2:hit?1.55:.7)),loss=Math.min(sum(s.army),Math.max(0,Math.ceil((12+s.stage*5)*(bonus?.15:hit?.42:1.5)*[1,1.4,.65][s.plan])-s.wall-s.rank[s.posts[1]]))
-impact={at:performance.now(),damage,loss};f.hp=Math.max(0,f.hp-damage);for(let k=0;k<loss;k++)s.army[s.army.indexOf(Math.max(...s.army))]--
+impact={at:performance.now(),damage,loss,target:f.target};let dealt=Math.round(damage*(f.target===1?.84:f.target===2?1.15:1));if(f.target===1)f.gate=Math.max(0,f.gate-dealt);else if(f.target===2)f.tower=Math.max(0,f.tower-dealt);else f.hp=Math.max(0,f.hp-dealt);for(let k=0;k<loss;k++)s.army[s.army.indexOf(Math.max(...s.army))]--
 s.hurt+=loss;f.loss+=loss;f.round++;f.next=(f.next+1+f.round%2)%3
 if(sum(s.army)<20){delete s.fight;return record('انسحب الجيش. عالج المصابين في البيمارستان')}
-if(!f.hp){let reward=180+40*s.stage;s.r[3]+=reward;s.r[0]+=350;delete s.fight;record('تحرّر '+forts[s.stage++]+'! '+num(reward)+' ذهب و٣٥٠ قمح. المصابون '+num(f.loss));return celebrate(forts[s.stage-1],reward,f.loss)}
+if(!f.hp&&!f.gate){let reward=180+40*s.stage;s.r[3]+=reward;s.r[0]+=350;delete s.fight;record('تحرّر '+forts[s.stage++]+'! '+num(reward)+' ذهب و٣٥٠ قمح. المصابون '+num(f.loss));return celebrate(forts[s.stage-1],reward,f.loss)}
 record((hit?'مناورة ناجحة':bonus?'ضربة القائد':'اشتباك')+' · ضرر '+num(damage)+' · إصابات '+num(loss))}
 function quests(){return [['درّب ٣٠ جنديًا',s.trained,30,0,1],['اجمع ٦٠٠ مورد',s.gathered,600,1],['طوّر القصر',s.lv[0]-1,1,0],['حرّر حصنين',s.stage,2,2],['افتح طريق العنبر',s.stage,5,2]]}
 function claim(i){let q=quests()[i];if(q[1]<q[2]||s.claimed.includes(i))return;s.claimed.push(i);s.r[3]+=150;record('استلمت ١٥٠ ذهبًا')}
@@ -286,6 +286,7 @@ function cityFX(t){
  if(!sheets[1]&&(v>=2||i===0))tower(x+w,y-15,z,v,t+i+.3)
  if(!sheets[1]&&v>=4)banner(x,y-89,z,t+i,false,v)
  let u=(t-builtAt)/2
+ if(i===builtLot&&u>=0&&u<1){for(let j=0;j<3;j++){let wx=x-w*.42+((t*43+j*51)%(w*.8)),wy=y-18-((t*27+j*29)%(h*.35));warrior(wx,wy,.43,1,t+j,1,0,0,false)}}
  if(i===builtLot&&u>=0&&u<1){c.save();c.globalAlpha=1-u;for(let k=0;k<46;k++)oval(x+Math.sin(k*7)*w*u,y-15-u*(60+k*3),2.8,4,'#ffe497');c.restore()}
  }
  for(let [x,y] of [[312,297],[934,516],[1100,509]])for(let i=0;i<8;i++){let u=(t*.26+i/8)%1;oval(x+24*u+Math.sin(t+i)*4,y-u*86,4+u*12,6+u*14,'rgba(255,238,204,'+(.19*(1-u))+')')}
@@ -301,6 +302,7 @@ function enableCamera(){
  if(touches.size===2){let v=[...touches.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(pinchDistance>0){let r=a.getBoundingClientRect(),x=(v[0][0]+v[1][0])/2-r.left,y=(v[0][1]+v[1][1])/2-r.top,z=Math.max(1,Math.min(2.7,camera.scale*d/pinchDistance));camera.x=x-(x-camera.x)*z/camera.scale;camera.y=y-(y-camera.y)*z/camera.scale;camera.scale=z;cameraApply()}pinchDistance=d}
  })
  for(let ev of ['pointerup','pointercancel'])a.addEventListener(ev,e=>{touches.delete(e.pointerId);if(touches.size<2)pinchDistance=0;if(lastPin){let moved=Math.hypot(e.clientX-lastPin[0],e.clientY-lastPin[1])>10;if(moved){let pin=e.target.closest('.pin');if(pin)pin.onclick=null}lastPin=null}})
+ a.addEventListener('click',e=>{if(page!==1||e.target.closest('.pin'))return;let r=a.getBoundingClientRect(),x=Math.max(10,Math.min(1190,(e.clientX-r.left-camera.x)/camera.scale/r.width*1200)),y=Math.max(20,Math.min(750,(e.clientY-r.top-camera.y)/camera.scale/r.height*780));s.orders??={};let old=s.orders[s.marchUnit||0];s.orders[s.marchUnit||0]={x,y,sx:old?.x??[230,440,650][s.marchUnit||0],sy:old?.y??510,at:performance.now()};record('تحركت كتيبة '+units[s.marchUnit||0]+' إلى الموقع المحدد')})
  a.addEventListener('wheel',e=>{e.preventDefault();let r=a.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=Math.max(1,Math.min(2.7,camera.scale*(e.deltaY<0?1.12:.89)));camera.x=x-(x-camera.x)*z/camera.scale;camera.y=y-(y-camera.y)*z/camera.scale;camera.scale=z;cameraApply()},{passive:false})
 }
 enableCamera();
@@ -310,7 +312,8 @@ function pin(x,y,t,fn,on){el('pins').innerHTML+='<button class="pin '+(on?'on':'
 if(war){pin(260,695,'جيشك · '+num(sum(s.army)),'go(0,1)');pin(940,695,'الحامية · '+num(s.fight?.hp??(s.stage<5?105+s.stage*65:0)),'go(1,Math.min(s.stage,4))');return}
 let pts=map?[[146,145],[285,374],[875,174],[1050,410],[599,683]]:[[655,195],[266,331],[1020,328],[644,458],[199,600],[1020,582]]
 pts.forEach(([x,y],i)=>pin(x,y,map?(i<s.stage?'✓ ':'')+forts[i]:houses[i]+' <b>'+num(s.lv[i])+'</b>',map?'go(1,'+i+')':'go(0,'+i+')',sel===i))
-if(map)[[788,373],[423,208],[935,556],[238,600]].forEach(([x,y],i)=>pin(x,y,'جمع '+goods[i],'gather('+i+')'))
+if(map){[[788,373],[423,208],[935,556],[238,600]].forEach(([x,y],i)=>pin(x,y,'جمع '+goods[i],'gather('+i+')'))
+ for(let i=0;i<3;i++)pin(252+i*190,728,units[i]+' '+num(s.army[i]),'s.marchUnit='+i+';show()',s.marchUnit===i)}
 }
 let fieldRatio=1
 function frame(ms){if(!el("art"))return;requestAnimationFrame(frame);if(ms-last<30||document.hidden)return;last=ms;
@@ -363,7 +366,7 @@ if(u<1){
  for(let i=0;i<42;i++){let side=i%2,p=u*2.05-(i%7)*.06;if(p<=0||p>=1)continue
  let x=side?1050-p*593:150+p*593,y=265+(i%3)*168+(i%5)*12-440*p*(1-p)
  line(x+(side?23:-23),y+17*(1-2*p),x,y,'#412313',2);oval(x,y,3,2,'#ffefbe')}
- if(kind===3)for(let i=0;i<5;i++){
+ if(kind===3&&impact?.target===1)for(let i=0;i<5;i++){
  let p=Math.max(0,Math.min(1,u*1.65-i*.095)),x=310+465*p,y=280+76*i-p*(1-p)*650
  if(p<1){for(let j=7;j>=0;j--)oval(x-j*6,y+j*(1-2*p)*8,10-j,10-j,j>2?'#eb550799':'#ffdd78');oval(x,y,7,7,'#40251e')}
  else {let q=Math.min(1,(u*1.65-i*.095-1)*3);c.save();c.globalAlpha=1-q;oval(x,y,58*q+10,32*q+10,'#ffcc63');for(let j=0;j<10;j++)oval(x+Math.cos(j*4)*q*62,y-q*(j*10),13+q*12,13+q*10,'#60352299');c.restore()}
@@ -372,12 +375,15 @@ if(u<1){
  for(let i=0;i<90;i++){let p=(i*.137+u*3)%1,x=600+(kind===0?-80:0)+Math.cos(i*11)*p*100,y=243+(i%3)*168+i%41-120*p+118*p*p;c.globalAlpha=(1-p)*rush;line(x,y,x+Math.cos(i*11)*12,y-8,'#ffb53a',3)}
  c.restore()
 }
-if(impact&&s.fight){let p=(ms-impact.at)/1050;if(p>=0&&p<1){c.save();c.globalAlpha=1-p*p;c.font='bold 34px Tahoma';c.textAlign='center';c.shadowBlur=5;c.shadowColor='black';c.fillStyle='#ffefac';c.fillText('−'+num(impact.damage),830,322-p*100);c.fillStyle='#ffb2a1';c.fillText('−'+num(impact.loss),370,322-p*100);c.restore()}}
+if(war&&s.fight&&s.fight.tower>0){let fire=(t*2.4)%1;for(let k=0;k<Math.min(3,Math.ceil(s.fight.tower/45));k++){let x=1030-k*35,y=244+k*156,p=fire;line(x,y,x-500*p,y+145*p-80*Math.sin(p*Math.PI),'#ffe4a4',2);if(p>.96){c.save();c.globalAlpha=.8;c.globalCompositeOperation='lighter';oval(x-500*p,y+145*p,18,12,'#ffb54a');c.restore()}}}
+if(war&&s.fight){c.fillStyle='#402216';c.fillRect(490,151,220,10);c.fillStyle=s.fight.gate>0?'#dc7546':'#514335';c.fillRect(490,151,220*Math.max(0,1-s.fight.gate/s.fight.gateMax),10);if(s.fight.gate===0){c.save();c.globalAlpha=.65;line(550,220,650,250,'#342016',13);line(650,220,550,250,'#342016',13);c.restore()}}
+if(impact&&s.fight){let p=(ms-impact.at)/1050;if(p>=0&&p<1){c.save();c.globalAlpha=1-p*p;c.font='bold 34px Tahoma';c.textAlign='center';c.shadowBlur=5;c.shadowColor='black';c.fillStyle='#ffefac';c.fillText('−'+num(impact.damage),impact.target===1?600:impact.target===2?1040:830,322-p*100);c.fillStyle='#ffb2a1';c.fillText('−'+num(impact.loss),370,322-p*100);c.restore()}}
 }else if(map){
 let path=[[146,145],[285,374],[875,174],[1050,410],[599,683]]
 c.save();c.setLineDash([9,13]);c.lineDashOffset=-t*20
 for(let i=1;i<path.length;i++)line(...path[i-1],...path[i],i<=s.stage?'#fff1ac':'#331c13aa',5)
 c.restore()
+s.orders??={};for(let i=0;i<3;i++){let o=s.orders[i];if(o){let p=Math.min(1,(t*1000-o.at)/4200),x=o.sx+(o.x-o.sx)*p,y=o.sy+(o.y-o.sy)*p;warrior(x,y,.62,1,t,1,i===0?0:i===1?1:2,0,false);banner(x-16,y-27,.55,t,false,1);if(p>=1){o.sx=o.x;o.sy=o.y;o.at=t*1000}}else{let [x,y]=[[260,520],[445,535],[630,545]][i];warrior(x,y,.58,1,t,1,i,0,false)}}
 if(s.stage<5){let [x,y]=path[s.stage];c.strokeStyle='#ffe898';c.lineWidth=4;c.beginPath();c.ellipse(x,y-47,85+Math.sin(t*3)*7,44,0,0,7);c.stroke()}
 }else if(!map){
 cityFX(t)
@@ -408,7 +414,7 @@ function raid(){
  record((won?'غنمت ١٠٠ ذهب و٢٠٠ خشب':'فشلت الغارة')+' · إصابات '+num(loss))
 }
 function show(){
-council()
+council();s.marchUnit??=0;s.orders??={}
 if(!demo)el('enterGame').textContent=s.fight?'استكمال المعركة':s.stage||s.trained?'متابعة الحملة':'ابدأ اللعب'
 try{if(!demo&&window===top)localStorage.setItem(key,JSON.stringify(s))}catch{}
 el('game').classList.toggle('overview',overview&&page<2)
@@ -423,7 +429,7 @@ else if(sel===3)h+=gold('علاج المصابين · '+num(s.hurt),'heal()',!s.
 else h+=btn('تدريب القوات','go(0,1)','wide')+btn('علاج المصابين · '+num(s.hurt),'go(0,3)','wide')
 h+=gold(sel===5?'دخول السوق':'استكشف الطريق',sel===5?'go(6)':'go(1,Math.min(4,s.stage))')}
 if(page===1)h=title('طريق العنبر')+'<p>اضغط على مورد لجمعه. يمكن جمع المورد مجددًا بعد ٧ ثوانٍ.</p>'+card(row(forts[sel],sel<s.stage?'محرّر':sel>s.stage?'مغلق':'قابل للهجوم')+(sel===s.stage?gold('مواجهة الحامية','go(2)'):sel>s.stage?'حرّر '+forts[s.stage]+' أولًا':'الطريق آمن'))+btn('العودة إلى العاصمة','go(0)','wide')
-if(page===2)h=locked?title('اتّحدت الممالك')+'حرّرت الحصون الخمسة وأمّنت طريق العنبر.'+gold('عرض المكافآت','go(4)')+btn('خيارات الحملة','optionsMenu()','wide'):title(forts[s.stage])+row('القائد',heroes[s.leader])+(f?card(row('الحامية',num(f.hp))+bar(f.hp,f.max)+row('الجولة '+num(f.round),intent[f.next])+'<p>صدّ الاندفاع، التفّ عند الدفاع، وهاجم الرماة.</p>'+actions.map((a,i)=>btn(a,'strike('+i+')','wide')).join('')+gold('ضربة القائد','strike(3)',!f.skill)+btn('انسحاب','retreat()','wide')):card(row('الحامية',num(105+s.stage*65))+row('جنودك',num(sum(s.army)))+btn('تغيير القائد','go(3)','wide')+gold('بدء القتال','begin()',sum(s.army)<20)+(sum(s.army)<20?'تحتاج ٢٠ جنديًا':'') ))+btn('الثكنات','go(0,1)','wide')
+if(page===2)h=locked?title('اتّحدت الممالك')+'حرّرت الحصون الخمسة وأمّنت طريق العنبر.'+gold('عرض المكافآت','go(4)')+btn('خيارات الحملة','optionsMenu()','wide'):title(forts[s.stage])+row('القائد',heroes[s.leader])+(f?card(row('الهدف', ['الحامية','البوابة','برج الرماة'][f.target])+['الحامية','البوابة','برج الرماة'].map((x,j)=>btn(x,'s.fight.target='+j+';show()',j===f.target?'on':'')).join('')+row('الحامية',num(f.hp))+bar(f.hp,f.max)+row('بوابة الحصن',num(f.gate))+bar(f.gate,f.gateMax)+row('برج الرماة',num(f.tower))+bar(f.tower,f.towerMax)+row('الجولة '+num(f.round),intent[f.next])+'<p>صدّ الاندفاع، التفّ عند الدفاع، وهاجم الرماة.</p>'+actions.map((a,i)=>btn(a,'strike('+i+')','wide')).join('')+gold('ضربة القائد','strike(3)',!f.skill)+btn('انسحاب','retreat()','wide')):card(row('الحامية',num(105+s.stage*65))+row('جنودك',num(sum(s.army)))+btn('تغيير القائد','go(3)','wide')+gold('بدء حصار الحصن','begin()',sum(s.army)<20)+(sum(s.army)<20?'تحتاج ٢٠ جنديًا':'') ))+btn('الثكنات','go(0,1)','wide')
 if(page===0&&sel===0)h+=card(row('أسوار المدينة',num(s.wall)+' / ٤')+'<p>كل مستوى يمنع إصابة في الجولة والغارة</p>'+gold('تحصين · ١٦٠ خشب و١٢٠ حجر','fortify()',!!f||s.wall>=4))
 if(page===1)h+=card(row('معسكرات الحدود',num(s.raids)+' / ٨')+(s.raids===8?'تم تأمين الحدود':row('قوتك / المعسكر',num(sum(s.army)+s.rank[s.leader]*12+s.lv[2]*5)+' / '+num(campPower()))+'<p>تنجح لو قوتك تساوي المعسكر أو تتفوّق عليه. الغنيمة ١٠٠ ذهب و٢٠٠ خشب. فيه إصابات حتى مع الفوز.</p>'+gold('غارة سريعة · ٨٠ قمح','raid()',!!f||sum(s.army)<20)))
 if(page===2&&!locked&&!f)h=card(row('تشكيل الجيش',doctrines[s.plan])+'<p>'+['الضرر والإصابات بالمعدل الأساسي','ضرر أعلى ٣٠٪ وإصابات أعلى ٤٠٪','ضرر أقل ١٥٪ وإصابات أقل ٣٥٪'][s.plan]+'</p>'+doctrines.map((t,i)=>btn(t,'s.plan='+i+';show()',s.plan===i?'on':'')).join(''))+h
