@@ -35,6 +35,8 @@ nav svg{width:clamp(17px,3.7cqh,31px);height:clamp(17px,3.7cqh,31px);stroke:#ecc
 #game{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#game.turned{padding:env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) env(safe-area-inset-top)}
 @container(max-height:520px){header,nav{min-height:36px}button{min-height:32px}#panel button{min-height:36px}#panel{padding:5px}#panel p{line-height:1.35}#game:not(.cinema) nav button{min-height:34px;padding:1px}#log{font-size:10px}#stock span{font-size:11px}#intro{padding:0 4%;gap:1cqh}#intro button{font-size:14px}#intro h1{font-size:9cqh}.pin{min-height:29px}#msg{font-size:16px}}
 @container(max-width:650px){nav svg{display:none}#stock{gap:2px}#stock span{font-size:10px}header button{font-size:11px;padding:2px}#game:not(.cinema) nav button{font-size:11px}.pin{font-size:10px;padding:1px 3px}#intro button{padding:4px 7px}}
+main>aside#panel{grid-column:2;grid-row:1}main>section{grid-column:1;grid-row:1}
+@container(max-height:520px){#game:not(.cinema) main{grid-template-rows:minmax(0,1fr)}#log{display:none}#panel .chief{margin:0}#panel .chief .portrait{width:31px}#panel article{padding:4px}#panel h2{font-size:15px}#panel .wide{margin-top:3px}#panel .landmark{height:54px}#panel button.wide{padding:4px}#panel .row{gap:3px}#panel button[onclick^="strike"]{width:49%;font-size:12px;vertical-align:middle}#panel .chief+article button{padding:4px 6px}}
 </style>
 <div id=game><div id=prologue hidden><section><svg viewBox="0 0 200 180" fill="none" stroke="#f2be61" stroke-width="3"><circle cx="100" cy="90" r="78" stroke-dasharray="2 5"/><circle cx="100" cy="90" r="69"/><path d="M36 28L148 140M164 28L52 140M40 116L74 148M160 116L126 148" stroke-width="7"/><path fill="#0e4243" d="M100 23L153 50Q154 128 100 154Q46 128 47 50Z"/><path fill="#efbb60" d="M69 68L85 80L100 51L115 80L131 68L123 97H77Z"/><path d="M79 104H121M100 114V135"/></svg><h2>ممالك السيف</h2></section><section><h2>حصن النور</h2><span>كانت قوافل العنبر تعبر الوادي بأمان</span></section><section><h2>خمسة حصون سقطت</h2><span>انقطع الطريق وحوصرت العاصمة</span></section><section><h2>ارفع رايتك</h2><span>جيشك ينتظر أمرك عند بوابة الرمل</span></section><button onclick="endStory()">تخطّي المقدمة</button></div><div hidden id=victory></div><div hidden id=caption></div><button hidden id=speed onclick="rate=rate===1?1.5:rate===1.5?.75:1;this.textContent=rate+'×'">1×</button><div id=intro>حملة طريق العنبر<h1>ممالك السيف</h1>قُد جيشك وحرّر الحصون الخمسة<div><button class=gold id=enterGame onclick="launch(false)">ابدأ اللعب</button><button onclick="launch(true)">شاهد المعركة</button><button onclick="launch(false,true)">شاهد المقدمة</button></div><small>لفّ الهاتف بالعرض لأفضل تجربة مع الصوت</small></div><button hidden id=stop onclick="stopDemo()">إنهاء العرض</button><header><strong>ممالك السيف</strong><div id=stock></div><button onclick="el('guide').hidden=false">دليل اللعب</button><button id=sound onclick="mute()">كتم الصوت</button><button onclick="expand()">⛶</button></header><nav id=nav></nav>
 <main><section><div id=scene><canvas width=1800 height=1170 id=art></canvas><div id=pins></div></div><article id=log></article></section><aside id=panel></aside></main><footer>طريق العنبر · حملة فردية · أعضاء التحالف شخصيات محاكاة</footer>
@@ -209,7 +211,7 @@ const sheets=[]
 function warrior(x,y,z,dir,t,move,type,hit,enemy){
  let a=sheets[0];if(!a)return soldier(x,y,z,dir,t,move,type,hit,enemy)
  let horse=type===2,arch=type===1,pace=(horse?14:11)*t,step=Math.sin(pace),h=(horse?89:arch?63:70)*z,w=h*(horse?1.15:arch?.89:.98)
- c.save();c.translate(x,y);c.scale(dir,1)
+ c.save();c.translate(x,y);c.scale(dir*Math.max(.68,Math.min(1,(fieldRatio||1)*1.16)),1)
  oval(3,1,w*.39,4*z,'#36190488')
  c.translate(hit*6*z,-Math.abs(step)*move*6*z-Math.sin(t*2)*z)
  let sx=[18,264,476][type],sw=[224,210,289][type],sy=enemy?256:0
@@ -221,7 +223,7 @@ function warrior(x,y,z,dir,t,move,type,hit,enemy){
 function structure(i,x,y,v,t){
  let a=sheets[1];if(!a)return
  let u=i===builtLot?Math.max(0,Math.min(1,(t-builtAt)/1.55)):1
- let w=[274,248,225,217,229,238][i]+(v-1)*12,h=[164,155,177,147,166,150][i]+(v-1)*5
+ let w=([253,231,213,201,212,218][i]+(v-1)*12)*Math.max(.79,Math.min(1,fieldRatio*1.22)),h=[171,176,189,162,183,170][i]+(v-1)*5
  y-=8
  c.save();oval(x,y-14,w*.54,h*.126,'#361b1077')
  if(v>=3)for(let d of [-1,1])tower(x+d*w*.44,y-h*.36,.75,v,t+d)
@@ -304,7 +306,9 @@ let pts=map?[[146,145],[285,374],[875,174],[1050,410],[599,683]]:[[655,195],[266
 pts.forEach(([x,y],i)=>pin(x,y,map?(i<s.stage?'✓ ':'')+forts[i]:houses[i]+' <b>'+num(s.lv[i])+'</b>',map?'go(1,'+i+')':'go(0,'+i+')',sel===i))
 if(map)[[788,373],[423,208],[935,556],[238,600]].forEach(([x,y],i)=>pin(x,y,'جمع '+goods[i],'gather('+i+')'))
 }
+let fieldRatio=1
 function frame(ms){if(!el("art"))return;requestAnimationFrame(frame);if(ms-last<30||document.hidden)return;last=ms;
+fieldRatio=(c.canvas.clientHeight*1200)/(c.canvas.clientWidth*780)||1
 let t=ms/1000,war=page===2,map=page===1,img=imgs[war?1:map?2:0]
 if(!img.naturalWidth)return
 c.setTransform(1.5,0,0,1.5,0,0);c.drawImage(img,0,0,1200,780)
@@ -323,8 +327,9 @@ for(let side=0;side<2;side++){
  let d=side?-1:1,n=side?hp:sum(s.army)
  for(let group=0;group<6;group++){
  let lane=group%3,rear=group>=3,type=rear?1:lane===1?0:2
+ let smallField=innerHeight<550||innerWidth<550
  let count=side?Math.min(16,Math.ceil(Math.max(0,n-group)/6)):Math.min(16,Math.ceil(s.army[type]/[1,3,2][type]))
- if(!count)continue
+ if(!count)continue;if(smallField)count=Math.ceil(count*.375)
  let q=Math.max(0,Math.min(1,(u-.035*lane-(type===0?.055:0))*1.12)),run=Math.sin(q*Math.PI)**2
  let base=(s.fight?185:209)+(rear?172:0)+Math.abs(lane-1)*32
  let dest=rear?310:kind===0?side?-60:99:16
@@ -333,11 +338,11 @@ for(let side=0;side<2;side++){
  let z=.59+by/1900
  banner(bx-d*83,by-36,z*1.24,t+group,side)
  for(let j=0;j<count;j++){
- let r=j>>2,k=j%4,phase=t+j*.17+group*.71,pace=rear?.13:run
- let x=bx-d*(k*(type===2?40:30)+r*6)+Math.sin(phase*4)*pace*6
- let y=by+r*24-k*6+Math.cos(phase*3)*pace*3
+ let r=smallField?Math.floor(j/3):j>>2,k=smallField?j%3:j%4,phase=t+j*.17+group*.71,pace=rear?.13:run
+ let x=bx-d*(k*(smallField?(type===2?57:44):(type===2?40:30))+r*6)+Math.sin(phase*4)*pace*6
+ let y=by+r*(smallField?46:24)-k*6+Math.cos(phase*3)*pace*3
  if(!rear&&run>.24)oval(x-d*19,y,16,6,'#ffdfa644')
- troops.push([x,y,z,d,phase,pace+.04,type,Math.sin(q*19+j*.4)**2*run,side])
+ troops.push([x,y,z*(smallField?1.27:1),d,phase,pace+.04,type,Math.sin(q*19+j*.4)**2*run,side])
  }
  }
 }
@@ -399,7 +404,7 @@ function raid(){
 function show(){
 council()
 if(!demo)el('enterGame').textContent=s.fight?'استكمال المعركة':s.stage||s.trained?'متابعة الحملة':'ابدأ اللعب'
-try{if(!demo)localStorage.setItem(key,JSON.stringify(s))}catch{}
+try{if(!demo&&window===top)localStorage.setItem(key,JSON.stringify(s))}catch{}
 el('game').classList.toggle('overview',overview&&page<2)
 el('nav').innerHTML=names.map((n,i)=>btn('<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+sigils[i]+'"/></svg>'+n,'browse('+i+')',page===i?'on':'')).join('')
 el('stock').innerHTML=goods.map((n,i)=>'<span>'+n+' <b>'+num(s.r[i])+'</b></span>').join('')+'<span>الجيش <b>'+num(sum(s.army))+'</b></span>'
@@ -429,7 +434,7 @@ show()</script><script>
 if(window===top&&location.search.includes('devicePreview')){
  const view=document.createElement('iframe')
  view.title='معاينة الهاتف'
- view.src='./?screen=9'
+ view.src='./?screen=9b'
  view.style.cssText='border:1px solid gold;position:absolute;left:0;top:44px;transform-origin:top left'
  const controls=document.createElement('div')
  const resize=(w,h)=>{view.width=w;view.height=h;view.style.transform='scale('+Math.min(1,innerWidth/(w+2),(innerHeight-48)/h)+')'}
