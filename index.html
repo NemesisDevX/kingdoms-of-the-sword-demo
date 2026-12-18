@@ -28,7 +28,8 @@ show()}
 let elapsed=0,rate=1,tick=0,cue=0
 function caption(t){el('caption').hidden=false;el('caption').textContent=t}
 const reel=[[2900,()=>{go(0,1);caption('الثكنات · تجهيز المشاة')}],[4700,()=>{train(0);caption('انضم ١٥ جنديًا للجيش')}],[6800,()=>{go(1);caption('طريق العنبر · خمسة حصون')}],[9700,()=>{go(2);caption('بوابة الرمل · مواجهة الحامية')}],[12000,()=>{begin();caption('استعدّ لصدّ الاندفاع')}],[14100,()=>{strike(0);caption('ثبات المشاة · صدّ الاندفاع')}],[18100,()=>{strike(3);caption('ضربة القائد')}],[26000,()=>stopDemo()]]
-function advance(ms){if(!demo)return;elapsed+=Math.min(100,ms-tick)*rate;tick=ms;if(cue<reel.length&&elapsed>=reel[cue][0])reel[cue++][1]()}
+setInterval(()=>{if(demo)advance(performance.now())},50)
+function advance(ms){if(!demo)return;elapsed+=Math.min(500,ms-tick)*rate;tick=ms;if(cue<reel.length&&elapsed>=reel[cue][0])reel[cue++][1]()}
 function celebrate(name,reward,loss){
 el('caption').hidden=true;el('note').style.display='none'
 el('victory').innerHTML='<article>طريق العنبر · '+num(s.stage)+' / ٥<h2>تحرّر '+name+'</h2><p>غنائم المعركة</p><b>'+num(reward)+' ذهب　 •　 ٣٥٠ قمح</b><p>المصابون '+num(loss)+'　 •　 المتبقون '+num(sum(s.army))+'</p>'+(demo?'':btn('العودة للعاصمة',"finish(0)",'gold')+' '+btn('خريطة الحملة',"finish(1)"))+'</article>'
@@ -91,7 +92,7 @@ let pts=map?[[146,145],[285,374],[875,174],[1050,410],[599,683]]:[[655,195],[266
 pts.forEach(([x,y],i)=>pin(x,y,map?(i<s.stage?'✓ ':'')+forts[i]:houses[i]+'  ·  '+num(s.lv[i]),map?'go(1,'+i+')':'go(0,'+i+')',sel===i))
 if(map)[[788,373],[423,208],[935,556],[238,600]].forEach(([x,y],i)=>pin(x,y,'جمع '+goods[i],'gather('+i+')'))
 }
-function frame(ms){requestAnimationFrame(frame);if(ms-last<30||document.hidden)return;last=ms;advance(ms)
+function frame(ms){requestAnimationFrame(frame);if(ms-last<30||document.hidden)return;last=ms;
 let t=ms/1000,war=page===2,map=page===1,img=imgs[war?1:map?2:0]
 if(!img.naturalWidth)return
 c.setTransform(1.5,0,0,1.5,0,0);c.drawImage(img,0,0,1200,780)
