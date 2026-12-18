@@ -20,7 +20,7 @@ header,nav{padding:4px 1%;flex-wrap:nowrap;gap:4px}#stock{order:0;flex-wrap:nowr
 #victory{overflow:auto;place-content:safe center}#victory article{max-width:96cqw;margin:auto}#victory button{margin:3px}
 @container(max-height:500px){#victory article{padding:2cqh}#victory h2{font-size:6cqh}#victory p{margin:1cqh}#intro{gap:1.5cqh}#intro button{padding:6px 11px}}
 </style>
-<div id=game><div id=prologue hidden><section><svg viewBox="0 0 200 180" fill="none" stroke="#f2be61" stroke-width="3"><circle cx="100" cy="90" r="78" stroke-dasharray="2 5"/><circle cx="100" cy="90" r="69"/><path d="M36 28L148 140M164 28L52 140M40 116L74 148M160 116L126 148" stroke-width="7"/><path fill="#0e4243" d="M100 23L153 50Q154 128 100 154Q46 128 47 50Z"/><path fill="#efbb60" d="M69 68L85 80L100 51L115 80L131 68L123 97H77Z"/><path d="M79 104H121M100 114V135"/></svg><h2>ممالك السيف</h2></section><section><h2>حصن النور</h2><span>كانت قوافل العنبر تعبر الوادي بأمان</span></section><section><h2>خمسة حصون سقطت</h2><span>انقطع الطريق وحوصرت العاصمة</span></section><section><h2>ارفع رايتك</h2><span>جيشك ينتظر أمرك عند بوابة الرمل</span></section><button onclick="endStory()">تخطّي المقدمة</button></div><div hidden id=victory></div><div hidden id=caption></div><button hidden id=speed onclick="rate=rate===1?1.5:rate===1.5?.75:1;this.textContent=rate+'×'">1×</button><div id=intro>حملة طريق العنبر<h1>ممالك السيف</h1>قُد جيشك وحرّر الحصون الخمسة<div><button class=gold onclick="launch(false)">ابدأ اللعب</button><button onclick="launch(true)">شاهد المعركة</button><button onclick="launch(false,true)">المقدمة</button></div><small>لفّ الهاتف بالعرض لأفضل تجربة مع الصوت</small></div><button hidden id=stop onclick="stopDemo()">إنهاء العرض</button><header><strong>ممالك السيف</strong><div id=stock></div><button onclick="el('guide').hidden=false">دليل اللعب</button><button id=sound onclick="mute()">كتم الصوت</button><button onclick="expand()">⛶</button></header><nav id=nav></nav>
+<div id=game><div id=prologue hidden><section><svg viewBox="0 0 200 180" fill="none" stroke="#f2be61" stroke-width="3"><circle cx="100" cy="90" r="78" stroke-dasharray="2 5"/><circle cx="100" cy="90" r="69"/><path d="M36 28L148 140M164 28L52 140M40 116L74 148M160 116L126 148" stroke-width="7"/><path fill="#0e4243" d="M100 23L153 50Q154 128 100 154Q46 128 47 50Z"/><path fill="#efbb60" d="M69 68L85 80L100 51L115 80L131 68L123 97H77Z"/><path d="M79 104H121M100 114V135"/></svg><h2>ممالك السيف</h2></section><section><h2>حصن النور</h2><span>كانت قوافل العنبر تعبر الوادي بأمان</span></section><section><h2>خمسة حصون سقطت</h2><span>انقطع الطريق وحوصرت العاصمة</span></section><section><h2>ارفع رايتك</h2><span>جيشك ينتظر أمرك عند بوابة الرمل</span></section><button onclick="endStory()">تخطّي المقدمة</button></div><div hidden id=victory></div><div hidden id=caption></div><button hidden id=speed onclick="rate=rate===1?1.5:rate===1.5?.75:1;this.textContent=rate+'×'">1×</button><div id=intro>حملة طريق العنبر<h1>ممالك السيف</h1>قُد جيشك وحرّر الحصون الخمسة<div><button class=gold id=enterGame onclick="launch(false)">ابدأ اللعب</button><button onclick="launch(true)">شاهد المعركة</button><button onclick="launch(false,true)">شاهد المقدمة</button></div><small>لفّ الهاتف بالعرض لأفضل تجربة مع الصوت</small></div><button hidden id=stop onclick="stopDemo()">إنهاء العرض</button><header><strong>ممالك السيف</strong><div id=stock></div><button onclick="el('guide').hidden=false">دليل اللعب</button><button id=sound onclick="mute()">كتم الصوت</button><button onclick="expand()">⛶</button></header><nav id=nav></nav>
 <main><section><div id=scene><canvas width=1800 height=1170 id=art></canvas><div id=pins></div></div><article id=log></article></section><aside id=panel></aside></main><footer>طريق العنبر · حملة فردية · أعضاء التحالف شخصيات محاكاة</footer>
 <div id=guide hidden><article><h2>افتح طريق العنبر</h2><p>حرّر الحصون الخمسة. اجمع المؤن من الخريطة ودرّب الجنود في الثكنات. اختر قائدًا، ثم اقرأ نية الخصم قبل كل جولة. صدّ الاندفاع والتفّ حول الدفاع وهاجم الرماة. تتراكم إصاباتك بين المعارك، فعد للعلاج. يُحفظ تقدمك على هذا الجهاز عند توفر التخزين.</p><button onclick="el('guide').hidden=true">متابعة</button> <button onclick="if(confirm('مسح تقدم الحملة وبدء لعبة جديدة؟')){s=start();page=0;sel=0;el('guide').hidden=true;show()}">حملة جديدة</button> <button onclick="homeScreen()">شاشة البداية</button></article></div><div id=note role=status></div>
 </div><script>
@@ -87,7 +87,9 @@ function playStory(){
 function endStory(){
  clearInterval(storyBeat);clearTimeout(storyTimer);el('prologue').hidden=true;document.querySelector('main').inert=false
  try{localStorage.setItem(key+'-story','1')}catch{}
- go(0,1);toast('جهّز جنودك من الثكنات ثم افتح الخريطة')
+ if(s.fight){go(2);return}
+if(s.stage){go(1,Math.min(4,s.stage));return}
+go(0,1);toast('جهّز جنودك من الثكنات ثم افتح الخريطة')
 }
 function optionsMenu(){el('guide').hidden=false}
 function nextFort(){el('victory').hidden=true;go(2)}
@@ -308,6 +310,7 @@ function raid(){
 }
 function show(){
 council()
+if(!demo)el('enterGame').textContent=s.fight?'استكمال المعركة':s.stage||s.trained?'متابعة الحملة':'ابدأ اللعب'
 try{if(!demo)localStorage.setItem(key,JSON.stringify(s))}catch{}
 el('nav').innerHTML=names.map((n,i)=>btn(n,'go('+i+','+(i===1?Math.min(s.stage,4):0)+')',page===i?'on':'')).join('')
 el('stock').innerHTML=goods.map((n,i)=>'<span>'+n+' <b>'+num(s.r[i])+'</b></span>').join('')+'<span>الجيش <b>'+num(sum(s.army))+'</b></span>'
