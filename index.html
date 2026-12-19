@@ -17,7 +17,7 @@ header,nav{padding:4px 1%;flex-wrap:nowrap;gap:4px}#stock{order:0;flex-wrap:nowr
 #prologue:after{content:'';position:absolute;bottom:0;left:0;height:3px;background:#ffca6d;animation:storyline 11.4s linear both}
 @keyframes chapter{0%,100%{opacity:0}14%,89%{opacity:1}}
 @keyframes storyline{from{width:0}to{width:100%}}
-#caption{position:absolute;top:8%;left:50%;transform:translateX(-50%);z-index:8;background:linear-gradient(100deg,#111b22dc,#3c2918ed,#111b22dc);border:1px solid #e8bd73;border-radius:28px;padding:10px 25px;color:#ffe2a5;font-weight:bold;box-shadow:0 5px 24px #000a;white-space:nowrap;animation:rise .45s ease-out}
+#caption{position:absolute;top:auto!important;bottom:8%!important;left:50%;right:auto!important;inset-inline:auto!important;transform:translateX(-50%);z-index:8;display:block;width:max-content;max-width:min(86vw,780px);height:auto;min-height:0;max-height:18vh;overflow:hidden;text-overflow:ellipsis;text-align:center;white-space:normal;line-height:1.35;background:linear-gradient(100deg,#111b22ed,#3c2918f5,#111b22ed);border:1px solid #e8bd73;border-radius:28px;padding:9px 24px;color:#ffe2a5;font-weight:bold;box-shadow:0 8px 24px #000b;pointer-events:none}
 #victory{overflow:auto;place-content:safe center}#victory article{max-width:96cqw;margin:auto}#victory button{margin:3px}
 @container(max-height:500px){#victory article{padding:2cqh}#victory h2{font-size:6cqh}#victory p{margin:1cqh}#intro{gap:1.5cqh}#intro button{padding:6px 11px}}
 #game:not(.cinema) nav{order:3;justify-content:space-evenly;background:linear-gradient(#28231d,#100f10);padding:2px}
